@@ -1,0 +1,6 @@
+databricks_host           = "https://adb-7405608494492851.11.azuredatabricks.net"
+warehouse_name            = "pharmashield-demo-wh"
+cluster_size              = "2X-Small"
+auto_stop_mins            = 10
+enable_serverless_compute = true
+warehouse_type            = "PRO"
