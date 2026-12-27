@@ -37,7 +37,7 @@ export function SuppliersPage() {
         },
       },
       xAxis: { type: "value", name: "Lead Time (days)", nameLocation: "middle", nameGap: 24 },
-      yAxis: { type: "value", name: "On-Time Rate (%)", min: 70, max: 100 },
+      yAxis: { type: "value", name: "On-Time Rate (%)", min: 0, max: 100 },
       grid: { left: 52, right: 24, top: 28, bottom: 44 },
       series: [
         {
@@ -61,6 +61,7 @@ export function SuppliersPage() {
   if (isLoading) return <PageLoadingSkeleton />;
   if (error) return <ErrorState message={(error as Error).message} onRetry={() => refetch()} />;
   if (!data) return null;
+  const hasSupplierRegions = data.records.some((supplier) => supplier.base_region !== null);
 
   return (
     <div className="space-y-5 page-enter">
@@ -75,12 +76,12 @@ export function SuppliersPage() {
         </p>
       </div>
 
-      <FilterBar
+      {hasSupplierRegions ? <FilterBar
         showMedicine={false}
         region={region}
         onRegionChange={setRegion}
         onReset={() => setRegion("")}
-      />
+      /> : null}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
@@ -155,7 +156,7 @@ export function SuppliersPage() {
       <Card>
         <CardHeader>
           <CardTitle>Supplier Reliability Scorecard</CardTitle>
-          <CardDescription>Advisory operational indicators requiring human procurement review</CardDescription>
+          <CardDescription>Lead time and delivery rates are averaged per supplier. Risk uses the highest source-record severity.</CardDescription>
         </CardHeader>
         <CardContent>
           {data.records.length > 0 ? (
@@ -163,7 +164,7 @@ export function SuppliersPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Supplier ID</TableHead>
-                  <TableHead>Base Region</TableHead>
+                  {hasSupplierRegions ? <TableHead>Base Region</TableHead> : null}
                   <TableHead>Qualification (Proto)</TableHead>
                   <TableHead className="text-right">Lead Time</TableHead>
                   <TableHead className="text-right">On-Time Rate</TableHead>
@@ -175,7 +176,7 @@ export function SuppliersPage() {
                 {data.records.map((s) => (
                   <TableRow key={s.supplier_id}>
                     <TableCell className="font-mono font-medium">{s.supplier_id}</TableCell>
-                    <TableCell>{s.base_region ?? "—"}</TableCell>
+                    {hasSupplierRegions ? <TableCell>{s.base_region ?? "—"}</TableCell> : null}
                     <TableCell>
                       <Badge variant={severityVariant(s.qualification_status)}>{s.qualification_status}</Badge>
                     </TableCell>
@@ -187,7 +188,7 @@ export function SuppliersPage() {
                       <Badge variant={severityVariant(s.risk_level)}>{s.risk_level}</Badge>
                     </TableCell>
                     <TableCell className="max-w-xs text-xs text-muted-foreground">
-                      {s.risk_reasons.join("; ")}
+                      {s.risk_reasons.join(". ")}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -196,6 +197,7 @@ export function SuppliersPage() {
           ) : (
             <EmptyState description="No supplier records match the selected region." />
           )}
+          {!hasSupplierRegions ? <p className="mt-3 text-xs text-muted-foreground">The supplier export has medicine-level records without supplier base-region information.</p> : null}
         </CardContent>
       </Card>
     </div>

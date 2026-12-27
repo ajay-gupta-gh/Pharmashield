@@ -69,6 +69,7 @@ export function ShortagesPage() {
   if (isLoading) return <PageLoadingSkeleton />;
   if (error) return <ErrorState message={(error as Error).message} onRetry={() => refetch()} />;
   if (!data) return null;
+  const hasRiskScores = data.records.some((record) => record.risk_score !== null);
 
   return (
     <div className="space-y-5 page-enter">
@@ -170,7 +171,7 @@ export function ShortagesPage() {
                   <TableHead>Expected Shortage Date</TableHead>
                   <TableHead className="text-right">Available Ref</TableHead>
                   <TableHead className="text-right">Cumulative Shortage Qty</TableHead>
-                  <TableHead className="text-right">Risk Score</TableHead>
+                  {hasRiskScores ? <TableHead className="text-right">Risk Score</TableHead> : null}
                   <TableHead>Severity</TableHead>
                 </TableRow>
               </TableHeader>
@@ -184,9 +185,9 @@ export function ShortagesPage() {
                     <TableCell className="text-right font-semibold text-rose-600 dark:text-rose-400">
                       {formatNumber(row.shortage_qty, 1)}
                     </TableCell>
-                    <TableCell className="text-right font-mono text-xs">
+                    {hasRiskScores ? <TableCell className="text-right font-mono text-xs">
                       {row.risk_score !== null ? row.risk_score.toFixed(2) : "—"}
-                    </TableCell>
+                    </TableCell> : null}
                     <TableCell>
                       <Badge variant={severityVariant(row.severity)}>{row.severity}</Badge>
                     </TableCell>

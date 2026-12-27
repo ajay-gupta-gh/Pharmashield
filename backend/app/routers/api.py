@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -58,6 +59,10 @@ def _validate_optional_date(value: Optional[str], field_name: str) -> Optional[s
             status_code=422,
             detail=f"'{field_name}' must use ISO date format YYYY-MM-DD.",
         )
+    try:
+        date.fromisoformat(cleaned)
+    except ValueError:
+        raise HTTPException(status_code=422, detail=f"'{field_name}' must be a valid calendar date.") from None
     return cleaned
 
 

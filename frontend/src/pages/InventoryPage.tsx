@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EChartsPanel } from "@/components/charts/EChartsPanel";
 import { KpiCard } from "@/components/shared/KpiCard";
@@ -17,6 +18,7 @@ export function InventoryPage() {
   const [medicine, setMedicine] = useState("");
   const [region, setRegion] = useState("");
   const [warehouse, setWarehouse] = useState("");
+  const [inventoryView, setInventoryView] = useState<"stock" | "planning">("stock");
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["inventory", medicine, region, warehouse],
@@ -78,6 +80,10 @@ export function InventoryPage() {
   if (isLoading) return <PageLoadingSkeleton />;
   if (error) return <ErrorState message={(error as Error).message} onRetry={() => refetch()} />;
   if (!data) return null;
+  const hasSupplier = data.records.some((record) => record.supplier_id !== null);
+  const hasSafetyStock = data.records.some((record) => record.safety_stock !== null);
+  const hasDaysOfCover = data.records.some((record) => record.days_of_cover !== undefined);
+  const hasReservedStock = data.summary.total_reserved_stock !== null;
 
   return (
     <div className="space-y-5 page-enter">
@@ -121,9 +127,9 @@ export function InventoryPage() {
           accent="slate"
         />
         <KpiCard
-          title="Low Cover Positions"
-          value={formatNumber(data.summary.low_cover_positions)}
-          subtitle="Below 5 days cover or safety stock"
+          title={data.summary.low_cover_positions !== null ? "Low Cover Positions" : "Inventory Positions"}
+          value={formatNumber(data.summary.low_cover_positions ?? data.summary.inventory_positions ?? data.records.length)}
+          subtitle={data.summary.low_cover_positions !== null ? "Below recorded cover or safety threshold" : "SKU and warehouse stock records"}
           icon={AlertCircle}
           accent="amber"
         />
@@ -133,7 +139,7 @@ export function InventoryPage() {
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Warehouse Stock Distribution</CardTitle>
-            <CardDescription>Available and reserved inventory by warehouse</CardDescription>
+            <CardDescription>{hasReservedStock ? "Available and reserved inventory by warehouse" : "Available inventory by warehouse"}</CardDescription>
           </CardHeader>
           <CardContent>
             {data.by_warehouse.length > 0 ? (
@@ -161,9 +167,16 @@ export function InventoryPage() {
       <Card>
         <CardHeader>
           <CardTitle>Warehouse-Level Inventory Positions</CardTitle>
-          <CardDescription>Showing lowest cover positions first</CardDescription>
+          <CardDescription>Stock balances from the exported inventory snapshot</CardDescription>
+          {data.planning?.kind ? (
+            <div role="tablist" aria-label="Inventory view" className="flex flex-wrap gap-2 pt-2">
+              <Button role="tab" aria-selected={inventoryView === "stock"} variant={inventoryView === "stock" ? "default" : "outline"} size="sm" onClick={() => setInventoryView("stock")}>Stock balances</Button>
+              <Button role="tab" aria-selected={inventoryView === "planning"} variant={inventoryView === "planning" ? "default" : "outline"} size="sm" onClick={() => setInventoryView("planning")}>Prototype planning</Button>
+            </div>
+          ) : null}
         </CardHeader>
         <CardContent>
+          {inventoryView === "stock" ? <>
           {data.records.length > 0 ? (
             <Table>
               <TableHeader>
@@ -171,22 +184,22 @@ export function InventoryPage() {
                   <TableHead>Medicine ID</TableHead>
                   <TableHead>Region</TableHead>
                   <TableHead>Warehouse</TableHead>
-                  <TableHead>Supplier ID</TableHead>
+                  {hasSupplier ? <TableHead>Supplier ID</TableHead> : null}
                   <TableHead className="text-right">Available</TableHead>
-                  <TableHead className="text-right">Safety Stock</TableHead>
-                  <TableHead className="text-right">Days of Cover</TableHead>
+                  {hasSafetyStock ? <TableHead className="text-right">Safety Stock</TableHead> : null}
+                  {hasDaysOfCover ? <TableHead className="text-right">Days of Cover</TableHead> : null}
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {data.records.slice(0, 100).map((r, i) => (
+                {data.records.map((r, i) => (
                   <TableRow key={`${r.medicine_id}-${r.warehouse_id}-${i}`}>
                     <TableCell className="font-mono font-medium">{r.medicine_id ?? "Unavailable"}</TableCell>
                     <TableCell>{r.region ?? "Unavailable"}</TableCell>
                     <TableCell className="font-mono text-xs">{r.warehouse_id ?? "Unavailable"}</TableCell>
-                    <TableCell className="font-mono text-xs">{r.supplier_id ?? "—"}</TableCell>
+                    {hasSupplier ? <TableCell className="font-mono text-xs">{r.supplier_id ?? "—"}</TableCell> : null}
                     <TableCell className="text-right font-semibold">{formatNumber(r.available_stock)}</TableCell>
-                    <TableCell className="text-right text-muted-foreground">{formatNumber(r.safety_stock)}</TableCell>
-                    <TableCell className="text-right">
+                    {hasSafetyStock ? <TableCell className="text-right text-muted-foreground">{formatNumber(r.safety_stock)}</TableCell> : null}
+                    {hasDaysOfCover ? <TableCell className="text-right">
                       {r.days_of_cover !== undefined ? (
                         <Badge variant={r.days_of_cover < 5 ? "critical" : r.days_of_cover < 10 ? "medium" : "low"}>
                           {r.days_of_cover.toFixed(1)}d
@@ -194,13 +207,47 @@ export function InventoryPage() {
                       ) : (
                         "—"
                       )}
-                    </TableCell>
+                    </TableCell> : null}
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           ) : (
             <EmptyState description="No inventory positions match your selected filters." />
+          )}
+          {!hasSafetyStock || !hasDaysOfCover ? <p className="mt-3 text-xs text-muted-foreground">Recorded safety thresholds, reservations, and supplier assignments are absent from this export. The Prototype planning tab provides labelled estimates from the saved forecast and supplier records.</p> : null}
+          </> : (
+            <div className="space-y-4">
+              <div className="space-y-2 rounded-lg border border-amber-500/30 bg-amber-50/60 p-3 text-xs text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
+                <p className="font-semibold">Prototype estimates · Human review required</p>
+                {data.planning?.assumptions?.map((assumption) => <p key={assumption}>{assumption}</p>)}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="neutral">{data.planning?.positions_estimated ?? 0} estimated positions</Badge>
+                <Badge variant="medium">{data.planning?.reorder_candidates ?? 0} replenishment reviews</Badge>
+                <Badge variant="neutral">{data.planning?.low_buffer_positions ?? 0} below one-day buffer</Badge>
+              </div>
+              {(data.planning?.positions?.length ?? 0) > 0 ? (
+                <Table>
+                  <TableHeader><TableRow>
+                    <TableHead>Medicine / Region</TableHead><TableHead>Warehouse</TableHead>
+                    <TableHead className="text-right">Est. Demand / d</TableHead><TableHead className="text-right">Suggested Safety</TableHead>
+                    <TableHead className="text-right">Est. Gross Cover</TableHead><TableHead className="text-right">Reorder Point</TableHead>
+                    <TableHead>Supplier Candidate</TableHead><TableHead>Advisory</TableHead>
+                  </TableRow></TableHeader>
+                  <TableBody>{data.planning?.positions?.map((position) => <TableRow key={`${position.medicine_id}-${position.region}-${position.warehouse_id}`}>
+                    <TableCell><p className="font-mono font-medium">{position.medicine_id}</p><p className="text-xs text-muted-foreground">{position.region}</p></TableCell>
+                    <TableCell className="font-mono text-xs">{position.warehouse_id}</TableCell>
+                    <TableCell className="text-right">{formatNumber(position.estimated_daily_demand, 1)}</TableCell>
+                    <TableCell className="text-right">{formatNumber(position.suggested_safety_stock)}</TableCell>
+                    <TableCell className="text-right">{position.estimated_gross_days_of_cover === null ? "No forecast demand" : `${position.estimated_gross_days_of_cover.toFixed(1)}d`}</TableCell>
+                    <TableCell className="text-right">{position.suggested_reorder_point === null ? "—" : formatNumber(position.suggested_reorder_point)}</TableCell>
+                    <TableCell><p className="font-mono text-xs">{position.candidate_supplier?.supplier_id ?? "Evidence pending"}</p>{position.candidate_supplier ? <p className="text-xs text-muted-foreground">{position.candidate_supplier.lead_time_days}d lead · {position.candidate_supplier.on_time_rate_pct.toFixed(0)}% on-time</p> : null}</TableCell>
+                    <TableCell><Badge variant={position.reorder_suggested ? "medium" : "neutral"}>{position.status}</Badge></TableCell>
+                  </TableRow>)}</TableBody>
+                </Table>
+              ) : <EmptyState description="Complete seven-day forecasts and matching warehouse positions are needed for planning estimates." />}
+            </div>
           )}
         </CardContent>
       </Card>

@@ -77,26 +77,26 @@ export function MLOpsPage() {
       },
       yAxis: { type: "value", name: "Metric Value", nameTextStyle: { fontSize: 10 } },
       series: [
-        {
+        ...(rows.some((row) => row.mae !== null) ? [{
           name: "MAE",
-          type: "bar",
+          type: "bar" as const,
           barMaxWidth: 30,
           itemStyle: { color: "#0B1F3A", borderRadius: [4, 4, 0, 0] },
-          data: rows.map((r) => r.mae ?? 0),
-        },
-        {
+          data: rows.map((r) => r.mae),
+        }] : []),
+        ...(rows.some((row) => row.rmse !== null) ? [{
           name: "RMSE",
-          type: "bar",
+          type: "bar" as const,
           barMaxWidth: 30,
           itemStyle: { color: "#0D9488", borderRadius: [4, 4, 0, 0] },
-          data: rows.map((r) => r.rmse ?? 0),
-        },
+          data: rows.map((r) => r.rmse),
+        }] : []),
         {
           name: "WAPE (%)",
           type: "bar",
           barMaxWidth: 30,
           itemStyle: { color: "#F59E0B", borderRadius: [4, 4, 0, 0] },
-          data: rows.map((r) => r.wape ?? 0),
+          data: rows.map((r) => r.wape),
         },
       ],
     };
@@ -119,6 +119,7 @@ export function MLOpsPage() {
   const perf = perfQuery.data!;
   const mon = monQuery.data!;
   const rb = rbQuery.data!;
+  const workflowRun = mon.workflow_evidence?.runs?.[0];
 
   return (
     <div className="space-y-5 page-enter">
@@ -150,6 +151,36 @@ export function MLOpsPage() {
         }}
       />
 
+      {mon.degradation_alerts.map((alert, index) => (
+        <div key={index} role="status" className="rounded-xl border border-amber-500/30 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
+          <p className="font-semibold">Recorded monitoring status {alert.status}</p>
+          <p>{alert.reason}</p>
+        </div>
+      ))}
+
+      {mon.governance?.champion_version ? (
+        <Card>
+          <CardHeader>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle>Captured Model Registry Evidence</CardTitle>
+              <Badge variant={mon.governance.promotion_verified ? "low" : "medium"}>{mon.governance.promotion_verified ? "Demo promotion verified" : "Verification incomplete"}</Badge>
+            </div>
+            <CardDescription>{mon.governance.champion_alias} → version {mon.governance.champion_version} · Previous version {mon.governance.previous_version ?? "pending"}</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3 text-xs text-muted-foreground">
+            {mon.governance.validation ? <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <p>Comparison WAPE <span className="font-semibold text-foreground">{formatPercent(mon.governance.validation.champion_wape_pct, 2)}</span></p>
+              <p>Challenger WAPE <span className="font-semibold text-foreground">{formatPercent(mon.governance.validation.challenger_wape_pct, 2)}</span></p>
+              <p>Relative improvement <span className="font-semibold text-foreground">{formatPercent(mon.governance.validation.improvement_pct, 2)}</span></p>
+            </div> : null}
+            <p>Gates require challenger WAPE ≤ 12% and relative improvement ≥ 5%, a completed MLflow run, a successful matching retraining task, and registry alias confirmation.</p>
+            <p>{mon.governance.note}</p>
+            <p>The historical baseline stress alert remains visible. A promoted model's holdout result does not replace that recorded monitoring event.</p>
+            {mon.governance.captured_at ? <p>Metadata captured {new Date(mon.governance.captured_at).toLocaleString()}.</p> : null}
+          </CardContent>
+        </Card>
+      ) : null}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           title="Model MAE"
@@ -166,13 +197,11 @@ export function MLOpsPage() {
           accent="teal"
         />
         <KpiCard
-          title="Model WAPE"
+          title="Validation WAPE"
           value={formatPercent(perf.metrics.wape, 2)}
-          subtitle={`Health: ${mon.summary.health_status}`}
+          subtitle="Baseline prediction validation window"
           icon={CheckCircle2}
           accent="teal"
-          badgeText={mon.summary.health_status}
-          badgeVariant={severityVariant(mon.summary.health_status)}
         />
         <KpiCard
           title="Rollback Events"
@@ -204,7 +233,7 @@ export function MLOpsPage() {
         <Card>
           <CardHeader>
             <CardTitle>Normal vs Simulated Surge</CardTitle>
-            <CardDescription>Error comparison across demand regimes</CardDescription>
+            <CardDescription>Recorded monitoring metrics by demand scenario</CardDescription>
           </CardHeader>
           <CardContent>
             {mon.surge_comparison.length > 0 ? (
@@ -219,11 +248,25 @@ export function MLOpsPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Conditional Retraining Decisions</CardTitle>
-            <CardDescription>Logged by 08_model_monitoring / 09_automated_retraining</CardDescription>
+            <CardTitle>{workflowRun ? "Verified Lakeflow Task Results" : "Conditional Retraining Decisions"}</CardTitle>
+            <CardDescription>{workflowRun ? `${mon.workflow_evidence?.job_name} · Run ${workflowRun.run_id}` : "Execution evidence from the exported workflow records"}</CardDescription>
           </CardHeader>
           <CardContent>
-            {mon.retraining_decisions.length > 0 ? (
+            {workflowRun ? (
+              <div className="space-y-3">
+                <p className="text-xs text-muted-foreground">Run started {new Date(workflowRun.start_time).toLocaleString()}. Metadata checked {new Date(mon.workflow_evidence!.captured_at).toLocaleString()}.</p>
+                <Table>
+                  <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Recorded result</TableHead></TableRow></TableHeader>
+                  <TableBody>{workflowRun.tasks.map((task) => (
+                    <TableRow key={task.task_key}>
+                      <TableCell className="font-mono text-xs">{task.task_key}</TableCell>
+                      <TableCell><Badge variant={severityVariant(task.state.result_state)}>{task.state.result_state ?? task.state.life_cycle_state ?? "Pending"}</Badge></TableCell>
+                    </TableRow>
+                  ))}</TableBody>
+                </Table>
+                <p className="text-xs text-muted-foreground">These results verify workflow task completion. Promotion evidence is shown separately when matched to registry and MLflow records; historical rollback requires event-linked evidence.</p>
+              </div>
+            ) : mon.retraining_decisions.length > 0 ? (
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -247,7 +290,7 @@ export function MLOpsPage() {
                 </TableBody>
               </Table>
             ) : (
-              <EmptyState description="No retraining decision records available." />
+              <EmptyState title="Retraining evidence pending" description="The monitoring export records WAPE and health status. Lakeflow task results are needed to verify retraining decisions and execution." />
             )}
           </CardContent>
         </Card>
@@ -276,6 +319,8 @@ export function MLOpsPage() {
                       {ev.from_version ?? "Unknown"} → {ev.to_version ?? "Unknown"}
                     </p>
                     <p className="text-xs text-muted-foreground">{ev.trigger_reason ?? "No reason recorded"}</p>
+                    {ev.current_alias_version ? <p className="text-xs text-muted-foreground">Captured current alias {ev.model_alias} → version {ev.current_alias_version}. Historical event target was version {ev.to_version}.</p> : null}
+                    {ev.execution_finished_at ? <p className="text-xs text-muted-foreground">Historical readback completed {new Date(ev.execution_finished_at).toLocaleString()} in {ev.evidence_notebook}.</p> : null}
                     {ev.note ? <p className="text-[11px] italic text-muted-foreground">{ev.note}</p> : null}
                   </div>
                 ))}

@@ -82,6 +82,8 @@ class OverviewResponse(ApiEnvelope):
 
 
 class ForecastsResponse(ApiEnvelope):
+    recursive_validation: Dict[str, Any] = Field(default_factory=dict)
+    uncertainty: Dict[str, Any] = Field(default_factory=dict)
     summary: Dict[str, Any]
     historical: List[Dict[str, Any]]
     forecasts: List[Dict[str, Any]]
@@ -97,6 +99,7 @@ class ShortagesResponse(ApiEnvelope):
 
 
 class InventoryResponse(ApiEnvelope):
+    planning: Dict[str, Any] = Field(default_factory=dict)
     summary: Dict[str, Any]
     by_region: List[Dict[str, Any]]
     by_warehouse: List[Dict[str, Any]]
@@ -122,11 +125,13 @@ class SuppliersResponse(ApiEnvelope):
 
 
 class MonitoringResponse(ApiEnvelope):
+    governance: Dict[str, Any] = Field(default_factory=dict)
     summary: Dict[str, Any]
     monitoring_series: List[Dict[str, Any]]
     degradation_alerts: List[Dict[str, Any]]
     surge_comparison: List[Dict[str, Any]]
     retraining_decisions: List[Dict[str, Any]]
+    workflow_evidence: Dict[str, Any] = Field(default_factory=dict)
 
 
 class ModelPerformanceResponse(ApiEnvelope):

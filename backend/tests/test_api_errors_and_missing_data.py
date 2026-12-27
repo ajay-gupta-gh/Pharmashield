@@ -42,6 +42,13 @@ def test_validation_rejects_bad_filters_and_dates(demo_client: TestClient):
     assert r3.status_code == 422
 
 
+@pytest.mark.parametrize("invalid_date", ["2025-02-30", "2025-13-01", "2025-00-01", "0000-01-01"])
+def test_validation_rejects_impossible_calendar_dates(demo_client: TestClient, invalid_date: str):
+    response = demo_client.get("/api/forecasts", params={"date_from": invalid_date})
+    assert response.status_code == 422
+    assert "valid calendar date" in response.json()["detail"]
+
+
 def test_live_mode_missing_tables_return_unavailable_not_zero():
     """Verify live mode distinguishes unavailable data (None) from genuine zero (0)."""
     settings = Settings(

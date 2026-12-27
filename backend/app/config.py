@@ -53,6 +53,10 @@ class Settings:
     snapshot_path: str = field(
         default_factory=lambda: os.getenv("PHARMASHIELD_SNAPSHOT_PATH", "snapshots/pharmashield.json").strip()
     )
+    static_directory: str = field(default_factory=lambda: os.getenv("PHARMASHIELD_STATIC_DIR", "").strip())
+    require_auth: bool = field(default_factory=lambda: os.getenv("PHARMASHIELD_REQUIRE_AUTH", "false").lower() == "true")
+    web_username: str = field(default_factory=lambda: os.getenv("PHARMASHIELD_WEB_USERNAME", "").strip())
+    web_password: str = field(default_factory=lambda: os.getenv("PHARMASHIELD_WEB_PASSWORD", ""), repr=False)
     cache_ttl_seconds: int = field(
         default_factory=lambda: max(0, int(os.getenv("QUERY_CACHE_TTL_SECONDS", "60")))
     )

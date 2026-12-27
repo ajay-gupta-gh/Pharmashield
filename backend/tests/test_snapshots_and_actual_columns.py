@@ -14,52 +14,6 @@ from app.services.data_service import PharmaShieldDataService
 from app.snapshot import SnapshotClient
 
 
-@pytest.fixture
-def snapshot_settings(tmp_path):
-    """Small test fixture using column names observed in the user's live tables."""
-    rows = {
-        "bronze.sales": [{"medicine_id": "MED_001", "region": "Mumbai", "sales_date": "2025-12-31", "quantity": 10}],
-        "silver.sales": [{"medicine_id": "MED_001", "region": "Mumbai", "sales_date": "2025-12-31", "quantity": 10}],
-        "silver.inventory": [{"medicine_id": "MED_001", "region": "Mumbai", "warehouse_id": "WH1", "stock_quantity": 100}],
-        "silver.suppliers": [
-            {"supplier_id": "SUP1", "medicine_id": "MED_001", "lead_time_days": 5, "on_time_delivery_rate": 0.95, "qualified": True},
-            {"supplier_id": "SUP1", "medicine_id": "MED_002", "lead_time_days": 6, "on_time_delivery_rate": 0.96, "qualified": True},
-        ],
-        "gold.inventory_summary": [{"medicine_id": "MED_001", "region": "Mumbai", "available_stock": 100}],
-        "gold.forecasting_features": [{"medicine_id": "MED_001", "region": "Mumbai", "quantity": 10, "lag_1": 9}],
-        "gold.model_predictions": [
-            {"medicine_id": "MED_001", "region": "Mumbai", "sales_date": "2025-12-31", "quantity": 10, "predicted_demand": 12},
-            {"medicine_id": "MED_002", "region": "Mumbai", "sales_date": "2025-12-31", "quantity": 20, "predicted_demand": 18},
-        ],
-        "gold.demand_forecasts": [{"medicine_id": "MED_001", "region": "Mumbai", "forecast_date": "2026-01-01", "predicted_demand": 12}],
-        "gold.shortage_risk": [
-            {"medicine_id": "MED_003", "region": "Mumbai", "forecast_date": "2026-01-05", "shortage_quantity": 0, "risk_level": "Low"},
-            {"medicine_id": "MED_006", "region": "Hyderabad", "forecast_date": "2026-01-05", "shortage_quantity": 479, "risk_level": "High"},
-            {"medicine_id": "MED_002", "region": "Hyderabad", "forecast_date": "2026-01-05", "shortage_quantity": 397, "risk_level": "High"},
-            {"medicine_id": "MED_002", "region": "Bengaluru", "forecast_date": "2026-01-06", "shortage_quantity": 280, "risk_level": "High"},
-            {"medicine_id": "MED_001", "region": "Mumbai", "forecast_date": "2026-01-07", "shortage_quantity": 134, "risk_level": "High"},
-        ],
-        "gold.inventory_transfers": [{"medicine_id": "MED_001", "source_region": "Mumbai", "destination_region": "Hyderabad", "transfer_quantity": 20, "status": "Pending"}],
-        "gold.expiry_risk": [{"medicine_id": "MED_001", "region": "Mumbai", "batch_id": "B1", "expiry_date": "2026-01-20", "units_at_risk": 10}],
-        "gold.model_monitoring": [
-            {"sales_date": "2025-12-30", "WAPE": 8.78, "status": "CONTINUE_MONITORING", "scenario": "Normal"},
-            {"sales_date": "2025-12-31", "WAPE": 38, "status": "RETRAINING_REQUESTED", "scenario": "Surge"},
-        ],
-        "gold.rollback_events": [{"event_time": "2025-12-31T12:00:00Z", "failed_version": 2, "rollback_target": 1, "reason": "SIMULATED_DEPLOYMENT_FAILURE", "status": "SUCCESS"}],
-    }
-    tables = {}
-    for schema, name in EXPECTED_TABLES:
-        key = f"{schema}.{name}"
-        records = rows.get(key, [])
-        columns = list(records[0]) if records else ["medicine_id", "region", "sales_date", "quantity"]
-        tables[f"pharmashield.{key}"] = {"columns": columns, "row_count": len(records), "rows": records}
-    destination = tmp_path / "snapshot.json"
-    destination.write_text(json.dumps({
-        "format_version": 1, "source": "databricks", "catalog": "pharmashield",
-        "exported_at": "2026-12-26T06:00:00+00:00", "reference_date": "2025-12-31", "tables": tables,
-    }))
-    return Settings(data_mode_setting="snapshot", snapshot_path=str(destination), log_level="WARNING")
-
 
 def test_snapshot_all_endpoints_use_local_tables(snapshot_settings, monkeypatch):
     def reject_cloud(*args, **kwargs):
@@ -115,6 +69,83 @@ def test_snapshot_missing_and_invalid_files_remain_snapshot(snapshot_settings):
     assert SnapshotClient(snapshot_settings).error is not None
 
 
+def test_expiry_uses_export_reference_date_and_inventory_batch(snapshot_settings):
+    response = PharmaShieldDataService(snapshot_settings).get_expiry()
+    assert response.provenance.reference_date == "2025-12-31"
+    assert response.records[0]["days_to_expiry"] == 20
+    assert response.records[0]["warehouse_id"] == "WH1"
+    assert response.records[0]["risk_level"] == "Critical"
+    assert response.summary["critical_batches_30d"] == 1
+    assert response.buckets[0]["units_at_risk"] == 10
+
+
+def test_supplier_scorecard_has_one_row_per_supplier(snapshot_settings):
+    response = PharmaShieldDataService(snapshot_settings).get_suppliers()
+    assert len(response.records) == response.summary["total_suppliers"] == 1
+    assert response.records[0]["source_records"] == 2
+    assert response.records[0]["lead_time_days"] == 5.5
+    assert response.records[0]["on_time_rate_pct"] == 95.5
+    assert response.records[0]["qualification_status"] == "Qualified"
+
+
+def test_missing_inventory_threshold_is_unavailable(snapshot_settings):
+    response = PharmaShieldDataService(snapshot_settings).get_inventory()
+    assert response.summary["low_cover_positions"] is None
+    assert response.summary["inventory_positions"] == 1
+
+
+def test_prototype_plan_keeps_allocation_stable_when_filtering_warehouse(snapshot_settings):
+    bundle = json.loads(snapshot_settings.snapshot_file.read_text())
+    inventory = bundle["tables"]["pharmashield.silver.inventory"]
+    inventory["rows"].append({**inventory["rows"][0], "warehouse_id": "WH2", "batch_id": "B2", "stock_quantity": 0})
+    inventory["row_count"] = 2
+    forecasts = bundle["tables"]["pharmashield.gold.demand_forecasts"]
+    forecasts["rows"] = [{**forecasts["rows"][0], "forecast_date": f"2026-01-{day:02d}"} for day in range(1, 8)]
+    forecasts["row_count"] = 7
+    snapshot_settings.snapshot_file.write_text(json.dumps(bundle))
+    service = PharmaShieldDataService(snapshot_settings)
+    all_positions = service.get_inventory()
+    filtered = service.get_inventory(warehouse_id="WH1")
+    assert all_positions.planning["positions_estimated"] == 2
+    assert all_positions.planning["reorder_candidates"] == 1
+    assert filtered.planning["positions_estimated"] == 1
+    assert filtered.planning["positions"][0] == all_positions.planning["positions"][0]
+    assert filtered.planning["positions"][0]["estimated_daily_demand"] == 6
+    assert filtered.records[0]["safety_stock"] is None
+    assert filtered.records[0]["reserved_stock"] is None
+
+
+def test_forecast_estimates_preserve_missing_source_bounds(snapshot_settings):
+    from datetime import date, timedelta
+    bundle = json.loads(snapshot_settings.snapshot_file.read_text())
+    predictions = bundle["tables"]["pharmashield.gold.model_predictions"]
+    predictions["rows"] = [{**predictions["rows"][0], "sales_date": (date(2025, 10, 1) + timedelta(days=day)).isoformat()} for day in range(40)]
+    predictions["row_count"] = 40
+    snapshot_settings.snapshot_file.write_text(json.dumps(bundle))
+    response = PharmaShieldDataService(snapshot_settings).get_forecasts()
+    assert response.uncertainty["status"] == "available"
+    assert response.uncertainty["historical_coverage_pct"] == 100
+    assert response.forecasts[0]["estimated_lower_bound"] == 10
+    assert response.forecasts[0]["estimated_upper_bound"] == 14
+    assert response.forecasts[0]["lower_bound"] is None
+    assert response.forecasts[0]["upper_bound"] is None
+
+
+def test_partial_forecast_intervals_are_not_aggregated_as_complete(snapshot_settings):
+    bundle = json.loads(snapshot_settings.snapshot_file.read_text())
+    table = bundle["tables"]["pharmashield.gold.demand_forecasts"]
+    table["columns"].extend(["lower_bound", "upper_bound"])
+    table["rows"][0].update(lower_bound=10, upper_bound=14)
+    table["rows"].append({**table["rows"][0], "medicine_id": "MED_002", "lower_bound": None, "upper_bound": None})
+    table["row_count"] = 2
+    snapshot_settings.snapshot_file.write_text(json.dumps(bundle))
+    response = PharmaShieldDataService(snapshot_settings).get_forecasts()
+    assert response.forecasts[0]["predicted_demand"] == 24
+    assert response.forecasts[0]["lower_bound"] is None
+    assert response.forecasts[0]["upper_bound"] is None
+    assert "forecast_intervals" in response.provenance.unavailable_fields
+
+
 def test_health_status_is_not_retraining_execution_evidence(snapshot_settings):
     bundle = json.loads(snapshot_settings.snapshot_file.read_text())
     rows = bundle["tables"]["pharmashield.gold.model_monitoring"]["rows"]
@@ -126,6 +157,49 @@ def test_health_status_is_not_retraining_execution_evidence(snapshot_settings):
     assert response.retraining_decisions == []
     assert response.summary["health_status"] == "Degraded"
     assert response.warnings
+
+
+def test_workflow_task_results_do_not_claim_model_promotion(snapshot_settings):
+    bundle = json.loads(snapshot_settings.snapshot_file.read_text())
+    for row in bundle["tables"]["pharmashield.gold.model_monitoring"]["rows"]:
+        row["status"] = "DEGRADED"
+    evidence = {
+        "job_name": "PharmaShield_AI_Demo_Workflow",
+        "captured_at": "2026-12-26T12:00:00+00:00",
+        "runs": [{"run_id": 1, "tasks": [{"task_key": "retrain_model", "state": {"result_state": "SUCCESS"}}]}],
+    }
+    bundle["workflow_evidence"] = evidence
+    snapshot_settings.snapshot_file.write_text(json.dumps(bundle))
+    service = PharmaShieldDataService(snapshot_settings)
+    response = service.get_monitoring()
+    assert response.workflow_evidence == evidence
+    assert response.summary["active_version"] == "Unverified"
+    assert response.summary["retraining_triggers_observed"] is None
+    assert response.warnings == []
+    assert service.get_rollback().events[0]["verified"] is False
+
+
+def test_historical_rollback_proof_remains_distinct_from_later_alias_state(snapshot_settings):
+    bundle = json.loads(snapshot_settings.snapshot_file.read_text())
+    table = bundle["tables"]["pharmashield.gold.rollback_events"]
+    table["columns"].append("model_alias")
+    table["rows"][0]["model_alias"] = "DemoChampion"
+    event = table["rows"][0]
+    bundle["rollback_evidence"] = [{
+        "source": "databricks_workspace_saved_notebook_outputs", "event_time": event["event_time"],
+        "from_version": "2", "to_version": "1", "model_alias": "DemoChampion", "reason": event["reason"],
+        "historical_execution_verified": True, "restored_version_readback": "1",
+    }]
+    bundle["registry_evidence"] = {"captured_at": "2026-12-27T00:00:00Z", "aliases": [{"alias_name": "demochampion", "version_num": 3}]}
+    snapshot_settings.snapshot_file.write_text(json.dumps(bundle))
+    response = PharmaShieldDataService(snapshot_settings).get_rollback()
+    assert response.events[0]["verified"] is True
+    assert response.events[0]["current_alias_version"] == "3"
+    assert response.events[0]["to_version"] == "1"
+    assert response.summary["verified_events"] == 1
+    table["rows"][0]["status"] = "FAILED"
+    snapshot_settings.snapshot_file.write_text(json.dumps(bundle))
+    assert PharmaShieldDataService(snapshot_settings).get_rollback().events[0]["verified"] is False
 
 
 def test_snapshot_row_counts_and_filters(snapshot_settings):

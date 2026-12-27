@@ -52,7 +52,7 @@ After approving SQL compute costs and manually starting the existing warehouse, 
 npm run export:snapshot -- --allow-cloud
 ```
 
-The exporter reads all 14 existing tables and atomically saves their schemas, complete rows, counts, catalog, export timestamp, and historical reference date. A failed export preserves the previous file. Snapshot files are excluded from Git. Restart the backend after an export.
+The exporter reads all 14 existing tables and atomically saves their schemas, complete rows, counts, catalog, export timestamp, and historical reference date. A failed export preserves the previous file. Snapshot files are excluded from Git. Run `npm run capture:metadata` afterward to attach workflow and registry evidence through read-only management APIs, then restart the backend. Metadata capture does not run SQL or start compute.
 
 To demonstrate live queries, set `PHARMASHIELD_DATA_MODE=live` after approving compute costs and manually starting the warehouse. Verify connectivity with
 
@@ -123,7 +123,11 @@ npm run test:frontend
 
 ## Handoff alignment
 
-The demo monitoring threshold is 12% absolute WAPE. Monitoring decisions come from the exported `status` column. Workflow execution and deployed model state require separate evidence before a rollback is shown as independently verified. `SUCCESS` in a source table is displayed as source-reported status until both `execution_verified` and `model_state_verified` are true.
+The demo monitoring threshold is 12% absolute WAPE. Monitoring decisions are shown only when the export contains a decision; health flags alone do not prove retraining execution. Captured registry, MLflow validation gates, and matching successful workflow task IDs verify demo promotion separately from baseline monitoring. A historical rollback still requires event-linked execution and model-state evidence; a source `SUCCESS` or a later alias observation alone is insufficient.
+
+The Inventory Management page includes a **Prototype planning** tab with labelled demand allocation, one-day safety buffers, gross cover, reorder points, and supplier candidates. Demand Forecasting includes separately labelled historical error bands with a chronological calibration/evaluation report. Source fields remain unchanged. See [prototype assumptions, validation limits, and refresh instructions](docs/prototype-planning.md).
+
+Azure DevOps CI/CD uses [azure-pipelines.yml](azure-pipelines.yml) with separate code-only CI and protected snapshot delivery to the existing free App Service. See [the Azure DevOps setup and operating guide](docs/azure-devops.md).
 
 Supplier totals count unique supplier IDs. Qualification requires all exported records for a supplier to carry a qualifying flag. Operational risk uses the highest observed severity for the supplier when counting high-risk suppliers. Predictions use the existing `quantity` column as actual demand. Warehouse details use the Silver inventory table, with Gold regional aggregates available as a fallback.
 

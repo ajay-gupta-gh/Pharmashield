@@ -24,9 +24,9 @@ export function formatPercent(value: number | null | undefined, digits = 1): str
 
 export function severityVariant(severity: string | null | undefined): "critical" | "high" | "medium" | "low" | "neutral" {
   const s = (severity || "").toLowerCase();
-  if (s.includes("crit") || s.includes("degrad")) return "critical";
-  if (s.includes("high") || s.includes("trigger")) return "high";
+  if (s.includes("crit") || s.includes("degrad") || s.includes("fail") || s.includes("error")) return "critical";
+  if (s.includes("high") || s.includes("trigger") || s.includes("unqualif")) return "high";
   if (s.includes("med") || s.includes("watch") || s.includes("cond") || s.includes("pending") || s.includes("unverif") || s.includes("review")) return "medium";
-  if (s.includes("low") || s.includes("health") || s.includes("qualif") || s.includes("verif") || s.includes("complete")) return "low";
+  if (s.includes("low") || s.includes("health") || s.includes("qualif") || s.includes("verif") || s.includes("complete") || s.includes("success")) return "low";
   return "neutral";
 }

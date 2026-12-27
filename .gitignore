@@ -31,6 +31,8 @@ crash.log
 
 # Logs & OS
 snapshots/
+local_evidence/
+dist/
 *.log
 .DS_Store
 Thumbs.db

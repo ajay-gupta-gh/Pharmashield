@@ -83,6 +83,36 @@ export interface OverviewResponse extends ApiEnvelope {
 }
 
 export interface ForecastsResponse extends ApiEnvelope {
+  recursive_validation?: {
+    run_id?: number;
+    captured_at?: string;
+    report?: {
+      model_uri: string;
+      gates_passed: boolean;
+      limitations: string;
+      horizons: Array<{
+        horizon_day: number;
+        status: string;
+        coverage_pct?: number;
+        wape_pct?: number | null;
+        calibration_origins?: number;
+        evaluation_origins?: number;
+      }>;
+    };
+  };
+  uncertainty?: {
+    status?: string;
+    kind?: string;
+    target_coverage_pct?: number;
+    historical_coverage_pct?: number;
+    calibration_start?: string;
+    calibration_end?: string;
+    calibration_days?: number;
+    evaluation_start?: string;
+    evaluation_end?: string;
+    evaluation_days?: number;
+    note?: string;
+  };
   summary: {
     reference_date: string | null;
     forecast_window: string | null;
@@ -98,6 +128,8 @@ export interface ForecastsResponse extends ApiEnvelope {
     predicted_demand: number;
     lower_bound: number | null;
     upper_bound: number | null;
+    estimated_lower_bound?: number;
+    estimated_upper_bound?: number;
   }>;
   demand_surge_alerts: Array<{
     medicine_id: string;
@@ -136,12 +168,33 @@ export interface ShortagesResponse extends ApiEnvelope {
 }
 
 export interface InventoryResponse extends ApiEnvelope {
+  planning?: {
+    kind?: string;
+    assumptions?: string[];
+    positions_estimated?: number;
+    reorder_candidates?: number;
+    low_buffer_positions?: number;
+    positions?: Array<{
+      medicine_id: string;
+      region: string;
+      warehouse_id: string;
+      gross_stock: number;
+      estimated_daily_demand: number;
+      suggested_safety_stock: number;
+      estimated_gross_days_of_cover: number | null;
+      suggested_reorder_point: number | null;
+      candidate_supplier: { supplier_id: string; lead_time_days: number; on_time_rate_pct: number } | null;
+      reorder_suggested: boolean | null;
+      status: string;
+    }>;
+  };
   summary: {
     total_available_stock: number | null;
     total_reserved_stock: number | null;
     unique_medicines: number | null;
     warehouses_count: number | null;
     low_cover_positions: number | null;
+    inventory_positions?: number;
   };
   by_region: Array<{ region: string; available_stock: number }>;
   by_warehouse: Array<{
@@ -233,6 +286,33 @@ export interface SuppliersResponse extends ApiEnvelope {
 }
 
 export interface MonitoringResponse extends ApiEnvelope {
+  governance?: {
+    captured_at?: string | null;
+    champion_alias?: string;
+    champion_version?: string | null;
+    previous_version?: string | null;
+    promotion_verified?: boolean;
+    note?: string;
+    validation?: {
+      scenario: string | null;
+      run_id: string;
+      champion_wape_pct: number | null;
+      challenger_wape_pct: number | null;
+      improvement_pct: number | null;
+      gates_passed: boolean;
+      workflow_execution_verified: boolean;
+    } | null;
+  };
+  workflow_evidence?: {
+    job_name: string;
+    captured_at: string;
+    runs: Array<{
+      run_id: number;
+      start_time: number;
+      state: { result_state?: string; life_cycle_state?: string };
+      tasks: Array<{ task_key: string; state: { result_state?: string; life_cycle_state?: string } }>;
+    }>;
+  };
   summary: {
     active_model: string;
     active_version: string;
@@ -338,6 +418,11 @@ export interface RollbackResponse extends ApiEnvelope {
     trigger_reason: string | null;
     verification_status: string;
     verified: boolean;
+    model_alias?: string | null;
+    current_alias_version?: string | null;
+    registry_checked_at?: string | null;
+    execution_finished_at?: string | null;
+    evidence_notebook?: string | null;
     note?: string;
   }>;
   verification_note: string;

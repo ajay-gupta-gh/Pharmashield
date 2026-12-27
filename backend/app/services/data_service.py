@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 import math
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from app.cache import TTLCache
@@ -30,6 +30,8 @@ from app.schemas import (
     TransfersResponse,
 )
 from app.services.column_mapper import pick, resolve_schema
+from app.services.governance import review_registry
+from app.services.prototype_analytics import build_inventory_plan, estimate_error_bands
 from app.services.risk_engine import (
     SUPPLIER_RULES,
     classify_expiry_severity,
@@ -527,7 +529,7 @@ class PharmaShieldDataService:
             sorted_hist_dates = sorted_hist_dates[-60:]
         historical = [{"date": d, "actual_demand": round(hist_by_date[d], 1)} for d in sorted_hist_dates]
 
-        fcst_by_date: Dict[str, Dict[str, float]] = defaultdict(lambda: {"predicted": 0.0, "lower": 0.0, "upper": 0.0, "has_bounds": 0})
+        fcst_by_date: Dict[str, Dict[str, float]] = defaultdict(lambda: {"predicted": 0.0, "lower": 0.0, "upper": 0.0, "bounded_rows": 0, "rows": 0})
         fcst_pair_vals: Dict[Tuple[str, str], List[float]] = defaultdict(list)
         for r in fcst_rows:
             med = _to_str(pick(r, f_map, "medicine_id"))
@@ -543,10 +545,11 @@ class PharmaShieldDataService:
             if fd and pred is not None:
                 d_key = fd[:10]
                 fcst_by_date[d_key]["predicted"] += pred
+                fcst_by_date[d_key]["rows"] += 1
                 if lo is not None and hi is not None:
                     fcst_by_date[d_key]["lower"] += lo
                     fcst_by_date[d_key]["upper"] += hi
-                    fcst_by_date[d_key]["has_bounds"] = 1
+                    fcst_by_date[d_key]["bounded_rows"] += 1
                 if med and reg:
                     fcst_pair_vals[(med, reg)].append(pred)
 
@@ -554,8 +557,8 @@ class PharmaShieldDataService:
             {
                 "forecast_date": d,
                 "predicted_demand": round(vals["predicted"], 1),
-                "lower_bound": round(vals["lower"], 1) if vals["has_bounds"] else None,
-                "upper_bound": round(vals["upper"], 1) if vals["has_bounds"] else None,
+                "lower_bound": round(vals["lower"], 1) if vals["bounded_rows"] == vals["rows"] else None,
+                "upper_bound": round(vals["upper"], 1) if vals["bounded_rows"] == vals["rows"] else None,
             }
             for d, vals in sorted(fcst_by_date.items())
         ]
@@ -589,15 +592,42 @@ class PharmaShieldDataService:
         total_fcst = round(sum(x["predicted_demand"] for x in daily_forecasts), 1) if daily_forecasts else None
         hist_avg = round(sum(x["actual_demand"] for x in historical) / len(historical), 1) if historical else None
 
+        uncertainty: Dict[str, Any] = {}
+        if self.mode == "snapshot" and daily_forecasts and not any(row["lower_bound"] is not None for row in daily_forecasts):
+            predictions, prediction_cols, prediction_error = self.db.fetch_table_rows("gold", "model_predictions", limit=50000)
+            if not prediction_error:
+                queried.append(self.db.display_table_name("gold", "model_predictions"))
+                p_map = resolve_schema(prediction_cols, ("medicine_id", "region", "date", "actual_demand", "predicted_demand"))
+                # Actual validation labels use the demand aliases (quantity in this export).
+                actual_map = resolve_schema(prediction_cols, ("demand",))
+                normalized = [{
+                    "medicine_id": _to_str(pick(row, p_map, "medicine_id")), "region": _to_str(pick(row, p_map, "region")),
+                    "date": _to_str(pick(row, p_map, "date")), "actual": pick(row, actual_map, "demand"),
+                    "predicted": pick(row, p_map, "predicted_demand"),
+                } for row in predictions]
+                selected_forecasts = [{
+                    "medicine_id": _to_str(pick(row, f_map, "medicine_id")), "region": _to_str(pick(row, f_map, "region")),
+                    "forecast_date": _to_str(pick(row, f_map, "forecast_date")), "predicted_demand": pick(row, f_map, "predicted_demand"),
+                } for row in fcst_rows
+                    if (not medicine_id or _to_str(pick(row, f_map, "medicine_id")) == medicine_id)
+                    and (not region or _to_str(pick(row, f_map, "region")) == region)]
+                uncertainty = estimate_error_bands(normalized, selected_forecasts)
+                bands = uncertainty.pop("bands")
+                for row in daily_forecasts:
+                    row.update(bands.get(row["forecast_date"], {}))
+
         return ForecastsResponse(
             provenance=self._provenance(
                 tables_queried=queried,
                 missing_tables=missing,
                 reference_date=ref_date,
                 forecast_horizon_label=f"Forecast window: {fcst_window}" if fcst_window else None,
+                unavailable_fields=["forecast_intervals"] if any(row["lower_bound"] is None for row in daily_forecasts) else [],
             ),
             filters_applied=filters,
             warnings=warnings,
+            uncertainty=uncertainty,
+            recursive_validation=self.db.recursive_validation if self.mode == "snapshot" else {},
             summary={
                 "reference_date": ref_date,
                 "forecast_window": fcst_window,
@@ -884,15 +914,39 @@ class PharmaShieldDataService:
                 w["reserved_stock"] = round(w["reserved_stock"] + res, 1)
             w["sku_count"] += 1
 
+        planning: Dict[str, Any] = {}
+        planning_tables = [full_name]
+        if self.mode == "snapshot":
+            forecast_rows, _, forecast_error = self.db.fetch_table_rows("gold", "demand_forecasts", limit=10000)
+            supplier_rows, _, supplier_error = self.db.fetch_table_rows("silver", "suppliers", limit=10000)
+            normalized_stock = [{
+                "medicine_id": _to_str(pick(row, mapping, "medicine_id")), "region": _to_str(pick(row, mapping, "region")),
+                "warehouse_id": _to_str(pick(row, mapping, "warehouse_id")), "available_stock": pick(row, mapping, "available_stock"),
+                "snapshot_date": _to_str(pick(row, mapping, "date")),
+            } for row in rows]
+            if not forecast_error:
+                planning_tables.append(self.db.display_table_name("gold", "demand_forecasts"))
+                if not supplier_error:
+                    planning_tables.append(self.db.display_table_name("silver", "suppliers"))
+                planning = build_inventory_plan(normalized_stock, forecast_rows, supplier_rows if not supplier_error else [], self.db.reference_date)
+                positions = [row for row in planning["positions"]
+                             if (not medicine_id or row["medicine_id"] == medicine_id)
+                             and (not region or row["region"] == region)
+                             and (not warehouse_id or row["warehouse_id"] == warehouse_id)]
+                planning.update(positions=positions, positions_estimated=len(positions),
+                                reorder_candidates=sum(row["reorder_suggested"] is True for row in positions),
+                                low_buffer_positions=sum(row["gross_stock"] < row["suggested_safety_stock"] for row in positions))
         return InventoryResponse(
-            provenance=self._provenance(tables_queried=[full_name]),
+            provenance=self._provenance(tables_queried=planning_tables),
+            planning=planning,
             filters_applied=filters,
             summary={
                 "total_available_stock": round(total_avail, 1),
                 "total_reserved_stock": round(total_res, 1) if has_reserved else None,
                 "unique_medicines": len({r["medicine_id"] for r in recs if r["medicine_id"]}),
                 "warehouses_count": len(by_wh),
-                "low_cover_positions": sum(1 for r in recs if r["safety_stock"] is not None and r["available_stock"] < r["safety_stock"]),
+                "inventory_positions": len(recs),
+                "low_cover_positions": sum(1 for r in recs if r["safety_stock"] is not None and r["available_stock"] < r["safety_stock"]) if mapping["safety_stock"] else None,
             },
             by_region=[{"region": k, "available_stock": round(v, 1)} for k, v in sorted(by_reg.items())],
             by_warehouse=sorted(by_wh.values(), key=lambda x: str(x["warehouse_id"])),
@@ -1056,12 +1110,30 @@ class PharmaShieldDataService:
             cols,
             ("batch_id", "medicine_id", "region", "warehouse_id", "expiry_date", "days_to_expiry", "units_at_risk", "expiry_risk_level"),
         )
+        inventory_rows, inventory_cols, inventory_error = self.db.fetch_table_rows("silver", "inventory", limit=10000)
+        inventory_mapping = resolve_schema(inventory_cols, ("medicine_id", "region", "batch_id", "warehouse_id", "date"))
+        inventory_batches = {
+            (pick(row, inventory_mapping, "medicine_id"), pick(row, inventory_mapping, "region"), pick(row, inventory_mapping, "batch_id")): row
+            for row in inventory_rows
+        }
+        inventory_dates = [str(pick(row, inventory_mapping, "date"))[:10] for row in inventory_rows if pick(row, inventory_mapping, "date")]
+        reference_date = self.db.reference_date if self.mode == "snapshot" else None
+        reference_date = reference_date or (max(inventory_dates) if inventory_dates else None)
         recs = []
         bucket_units: Dict[str, float] = defaultdict(float)
         for idx, r in enumerate(rows):
             med = _to_str(pick(r, mapping, "medicine_id"))
             reg = _to_str(pick(r, mapping, "region"))
             days = _to_int(pick(r, mapping, "days_to_expiry"))
+            expiry_date = (_to_str(pick(r, mapping, "expiry_date")) or "")[:10] or None
+            batch_id = _to_str(pick(r, mapping, "batch_id")) or f"BAT-{idx + 1:03d}"
+            inventory_batch = inventory_batches.get((med, reg, batch_id), {})
+            warehouse = _to_str(pick(r, mapping, "warehouse_id")) or _to_str(pick(inventory_batch, inventory_mapping, "warehouse_id"))
+            if days is None and expiry_date and reference_date:
+                try:
+                    days = (date.fromisoformat(expiry_date) - date.fromisoformat(reference_date)).days
+                except ValueError:
+                    pass
             units = _to_float(pick(r, mapping, "units_at_risk"))
             raw_sev = _to_str(pick(r, mapping, "expiry_risk_level"))
             if medicine_id and med != medicine_id:
@@ -1072,11 +1144,11 @@ class PharmaShieldDataService:
             bkt = _bucket(days)
             recs.append(
                 {
-                    "batch_id": _to_str(pick(r, mapping, "batch_id")) or f"BAT-{idx + 1:03d}",
+                    "batch_id": batch_id,
                     "medicine_id": med,
                     "region": reg,
-                    "warehouse_id": _to_str(pick(r, mapping, "warehouse_id")),
-                    "expiry_date": (_to_str(pick(r, mapping, "expiry_date")) or "")[:10] or None,
+                    "warehouse_id": warehouse,
+                    "expiry_date": expiry_date,
                     "days_to_expiry": days,
                     "units_at_risk": round(units, 1) if units is not None else None,
                     "risk_level": sev,
@@ -1087,13 +1159,16 @@ class PharmaShieldDataService:
                 bucket_units[bkt] += units
 
         return ExpiryResponse(
-            provenance=self._provenance(tables_queried=[full_name]),
+            provenance=self._provenance(
+                tables_queried=[full_name] + ([self.db.display_table_name("silver", "inventory")] if not inventory_error else []),
+                reference_date=reference_date,
+            ),
             filters_applied=filters,
             summary={
                 "batches_monitored": len(recs),
                 "total_units_at_risk": round(sum((r["units_at_risk"] or 0.0) for r in recs), 1),
-                "critical_batches_30d": sum(1 for r in recs if r["days_to_expiry"] is not None and r["days_to_expiry"] <= 30),
-                "high_batches_60d": sum(1 for r in recs if r["days_to_expiry"] is not None and 30 < r["days_to_expiry"] <= 60),
+                "critical_batches_30d": sum(1 for r in recs if r["days_to_expiry"] <= 30) if all(r["days_to_expiry"] is not None for r in recs) else None,
+                "high_batches_60d": sum(1 for r in recs if 30 < r["days_to_expiry"] <= 60) if all(r["days_to_expiry"] is not None for r in recs) else None,
             },
             buckets=[{"bucket": b, "units_at_risk": round(bucket_units.get(b, 0.0), 1)} for b in ("0-30 Days", "31-60 Days", "61-90 Days", "90+ Days")],
             records=sorted(recs, key=lambda x: x["days_to_expiry"] if x["days_to_expiry"] is not None else 99999),
@@ -1153,6 +1228,8 @@ class PharmaShieldDataService:
             lt = _to_float(pick(r, mapping, "lead_time_days"))
             otd = normalize_rate(_to_float(pick(r, mapping, "on_time_rate")))
             qual = _to_str(pick(r, mapping, "qualification_status")) or "Not Specified"
+            if qual.lower() in ("true", "false"):
+                qual = "Qualified" if qual.lower() == "true" else "Unqualified"
             risk = evaluate_supplier_risk(lt, otd, qual)
             recs.append(
                 {
@@ -1165,6 +1242,25 @@ class PharmaShieldDataService:
                     **risk,
                 }
             )
+        supplier_groups: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        for record in recs:
+            supplier_groups[record["supplier_id"]].append(record)
+        recs = []
+        for supplier_id, entries in sorted(supplier_groups.items()):
+            lead_times = [entry["lead_time_days"] for entry in entries if entry["lead_time_days"] is not None]
+            on_time_rates = [entry["on_time_rate_pct"] for entry in entries if entry["on_time_rate_pct"] is not None]
+            regions = sorted({entry["base_region"] for entry in entries if entry["base_region"]})
+            qualifications = {entry["qualification_status"] for entry in entries}
+            worst = max(entries, key=lambda entry: entry["risk_score"])
+            recs.append({
+                **worst,
+                "base_region": ", ".join(regions) or None,
+                "lead_time_days": round(sum(lead_times) / len(lead_times), 1) if lead_times else None,
+                "on_time_rate_pct": round(sum(on_time_rates) / len(on_time_rates), 2) if on_time_rates else None,
+                "qualification_status": next(iter(qualifications)) if len(qualifications) == 1 else "Mixed qualification",
+                "risk_reasons": sorted({reason for entry in entries for reason in entry["risk_reasons"]}),
+                "source_records": len(entries),
+            })
         lt_vals = [r["lead_time_days"] for r in recs if r["lead_time_days"] is not None]
         otd_vals = [r["on_time_rate_pct"] for r in recs if r["on_time_rate_pct"] is not None]
         supplier_ids = {r["supplier_id"] for r in recs}
@@ -1299,9 +1395,13 @@ class PharmaShieldDataService:
                 }
             )
 
+        workflow_evidence = self.db.workflow_evidence if self.mode == "snapshot" else {}
+        governance = review_registry(self.db.registry_evidence, workflow_evidence) if self.mode == "snapshot" else {}
         return MonitoringResponse(
             provenance=self._provenance(tables_queried=[full_name]),
-            warnings=[] if mapping["retrain_decision"] else ["Retraining decision evidence is unavailable in the monitoring table."],
+            warnings=[] if mapping["retrain_decision"] or workflow_evidence.get("runs") else ["Retraining decision evidence is unavailable in the monitoring table."],
+            workflow_evidence=workflow_evidence,
+            governance=governance,
             summary={
                 "active_model": "pharmashield.ml.demand_forecast",
                 "active_version": series[-1]["model_version"] if series else "Unverified",
@@ -1544,7 +1644,7 @@ class PharmaShieldDataService:
     # ROLLBACK
     # ------------------------------------------------------------------
     def get_rollback(self) -> RollbackResponse:
-        verification_note = "Source-reported rollback status. Independent workflow and MLflow verification is pending."
+        verification_note = "Historical rollback verification requires event-linked execution and alias readback. Current alias state is reported separately."
         if self.mode == "demo":
             demo = self._demo()
             events = demo["rollback_events"]
@@ -1577,11 +1677,23 @@ class PharmaShieldDataService:
             )
 
         mapping = resolve_schema(cols, ("date", "rollback_from", "rollback_to", "rollback_reason", "rollback_status"))
+        registry = self.db.registry_evidence if self.mode == "snapshot" else {}
+        aliases = {str(row.get("alias_name", "")).lower(): str(row.get("version_num")) for row in registry.get("aliases", [])}
         events = []
         for idx, r in enumerate(rows):
             raw_status = pick(r, mapping, "rollback_status")
             status_str = _to_str(raw_status) or "Unverified"
-            is_verified = r.get("execution_verified") is True and r.get("model_state_verified") is True
+            historical = next((item for item in (self.db.rollback_evidence if self.mode == "snapshot" else [])
+                               if item.get("source") == "databricks_workspace_saved_notebook_outputs"
+                               and item.get("event_time") == _to_str(pick(r, mapping, "date"))
+                               and item.get("from_version") == _to_str(pick(r, mapping, "rollback_from"))
+                               and item.get("to_version") == _to_str(pick(r, mapping, "rollback_to"))
+                               and item.get("model_alias") == r.get("model_alias")
+                               and item.get("reason") == _to_str(pick(r, mapping, "rollback_reason"))
+                               and item.get("historical_execution_verified") is True
+                               and status_str.strip().upper() == "SUCCESS"
+                               and item.get("restored_version_readback") == _to_str(pick(r, mapping, "rollback_to"))), None)
+            is_verified = bool(historical) or (r.get("execution_verified") is True and r.get("model_state_verified") is True)
             events.append(
                 {
                     "event_id": _to_str(r.get("event_id")) or f"RBK-{idx + 1:03d}",
@@ -1589,8 +1701,14 @@ class PharmaShieldDataService:
                     "from_version": _to_str(pick(r, mapping, "rollback_from")),
                     "to_version": _to_str(pick(r, mapping, "rollback_to")),
                     "trigger_reason": _to_str(pick(r, mapping, "rollback_reason")),
-                    "verification_status": "Verified" if is_verified else f"Unverified (source reported {status_str})",
+                    "verification_status": "Verified historical notebook execution" if historical else "Verified" if is_verified else f"Unverified (source reported {status_str})",
                     "verified": is_verified,
+                    "model_alias": _to_str(r.get("model_alias")),
+                    "current_alias_version": aliases.get(str(r.get("model_alias", "")).lower()),
+                    "registry_checked_at": registry.get("captured_at"),
+                    "execution_finished_at": historical.get("execution_finished_at") if historical else None,
+                    "evidence_notebook": historical.get("notebook_path") if historical else None,
+                    "note": "Saved notebook output confirms the restored alias version; execution and audit timestamps match this historical event. The current alias reflects a later observation." if historical else "Current alias state is a separate observation. Historical rollback execution requires event-linked evidence." if registry else None,
                 }
             )
         return RollbackResponse(

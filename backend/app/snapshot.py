@@ -16,6 +16,10 @@ class SnapshotClient:
         self.tables: Dict[str, Any] = {}
         self.exported_at: Optional[str] = None
         self.reference_date: Optional[str] = None
+        self.workflow_evidence: Dict[str, Any] = {}
+        self.registry_evidence: Dict[str, Any] = {}
+        self.recursive_validation: Dict[str, Any] = {}
+        self.rollback_evidence: List[Dict[str, Any]] = []
         self.error: Optional[str] = None
         try:
             with settings.snapshot_file.open(encoding="utf-8") as source:
@@ -48,6 +52,14 @@ class SnapshotClient:
             self.tables = tables
             self.exported_at = exported_at
             self.reference_date = reference_date
+            evidence = bundle.get("workflow_evidence", {})
+            self.workflow_evidence = evidence if isinstance(evidence, dict) else {}
+            registry = bundle.get("registry_evidence", {})
+            self.registry_evidence = registry if isinstance(registry, dict) else {}
+            validation = bundle.get("recursive_validation", {})
+            self.recursive_validation = validation if isinstance(validation, dict) else {}
+            rollback = bundle.get("rollback_evidence", [])
+            self.rollback_evidence = rollback if isinstance(rollback, list) else []
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             self.error = "Snapshot unavailable or invalid. Configure PHARMASHIELD_SNAPSHOT_PATH with a valid Databricks export."
 

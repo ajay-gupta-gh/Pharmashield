@@ -12,6 +12,9 @@
     "test:backend": "backend/.venv/bin/pytest backend/tests -v",
     "test:frontend": "npm --prefix frontend run build && npm --prefix frontend run typecheck",
     "check:databricks": "backend/.venv/bin/python scripts/check_databricks.py",
-    "export:snapshot": "backend/.venv/bin/python scripts/export_snapshot.py"
+    "export:snapshot": "backend/.venv/bin/python scripts/export_snapshot.py",
+    "capture:metadata": "backend/.venv/bin/python scripts/capture_metadata.py",
+    "package:deployment": "npm run build:frontend && backend/.venv/bin/python scripts/package_deployment.py",
+    "prepare:secure-snapshot": "backend/.venv/bin/python scripts/prepare_snapshot_secure_file.py"
   }
 }

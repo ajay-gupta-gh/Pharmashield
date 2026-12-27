@@ -1,0 +1,157 @@
+# CI runs on GitHub main updates and pull requests. Production delivery is
+# explicitly enabled from Run pipeline after the protected resources are set up.
+trigger:
+  batch: true
+  branches:
+    include:
+      - main
+
+pr:
+  autoCancel: true
+  branches:
+    include:
+      - main
+
+parameters:
+  - name: deployProduction
+    displayName: Deploy this tested main commit to production
+    type: boolean
+    default: false
+  - name: azureServiceConnection
+    type: string
+    default: pharmashield-azure-wif
+  - name: productionEnvironment
+    type: string
+    default: pharmashield-production
+  - name: snapshotSecureFile
+    type: string
+    default: pharmashield-snapshot.json.gz
+
+variables:
+  pythonVersion: '3.12'
+  nodeVersion: '22.x'
+  azureResourceGroup: pharmashield-web-rg
+  azureWebAppName: pharmashield-ajay-bc01b4
+  applicationUrl: https://pharmashield-ajay-bc01b4.azurewebsites.net
+
+pool:
+  vmImage: ubuntu-24.04
+
+stages:
+  - stage: Build
+    displayName: Test and build without production credentials
+    jobs:
+      - job: TestAndPackage
+        timeoutInMinutes: 20
+        steps:
+          - checkout: self
+            fetchDepth: 1
+            persistCredentials: false
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(pythonVersion)
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+          - bash: |
+              set -euo pipefail
+              python -m venv backend/.venv
+              backend/.venv/bin/python -m pip install -r backend/requirements.txt
+              npm --prefix frontend ci
+            displayName: Install build dependencies
+          - bash: |
+              set -euo pipefail
+              mkdir -p "$TEST_RESULTS"
+              backend/.venv/bin/python -m pytest backend/tests --junitxml="$TEST_RESULTS/backend.xml"
+            displayName: Run backend regression tests locally
+            env:
+              TEST_RESULTS: $(Common.TestResultsDirectory)
+              PHARMASHIELD_DATA_MODE: demo
+              PHARMASHIELD_REQUIRE_AUTH: 'false'
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: '$(Common.TestResultsDirectory)/backend.xml'
+              failTaskOnFailedTests: true
+              testRunTitle: PharmaShield backend
+          - bash: |
+              set -euo pipefail
+              npm run test:frontend
+              backend/.venv/bin/python scripts/package_deployment.py \
+                --without-snapshot --output "$CODE_PACKAGE" \
+                --source-version "$SOURCE_VERSION" --build-id "$BUILD_ID"
+            displayName: Check frontend and build code-only release artifact
+            env:
+              CODE_PACKAGE: $(Build.ArtifactStagingDirectory)/pharmashield-code.zip
+              SOURCE_VERSION: $(Build.SourceVersion)
+              BUILD_ID: $(Build.BuildId)
+              PHARMASHIELD_DATA_MODE: demo
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(Build.ArtifactStagingDirectory)/pharmashield-code.zip
+              artifact: pharmashield-code
+              publishLocation: pipeline
+
+  # Compile-time exclusion means PR/CI builds never request production resources.
+  - ${{ if and(eq(parameters.deployProduction, true), eq(variables['Build.SourceBranch'], 'refs/heads/main')) }}:
+      - stage: Deploy
+        displayName: Deliver the tested commit to the existing free app
+        dependsOn: Build
+        condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+        jobs:
+          - deployment: Production
+            environment: ${{ parameters.productionEnvironment }}
+            timeoutInMinutes: 30
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - checkout: self
+                      fetchDepth: 1
+                      persistCredentials: false
+                    - download: current
+                      artifact: pharmashield-code
+                    - task: DownloadSecureFile@1
+                      name: snapshot
+                      inputs:
+                        secureFile: ${{ parameters.snapshotSecureFile }}
+                    - task: UsePythonVersion@0
+                      inputs:
+                        versionSpec: $(pythonVersion)
+                    - bash: |
+                        set -euo pipefail
+                        python -m venv backend/.venv
+                        backend/.venv/bin/python -m pip install -r backend/requirements.txt
+                        backend/.venv/bin/python scripts/prepare_release.py \
+                          --code-package "$CODE_PACKAGE" --snapshot-archive "$SNAPSHOT_FILE" \
+                          --output "$RELEASE_PACKAGE" --expected-commit "$SOURCE_VERSION"
+                      displayName: Validate and attach protected snapshot
+                      env:
+                        CODE_PACKAGE: $(Pipeline.Workspace)/pharmashield-code/pharmashield-code.zip
+                        SNAPSHOT_FILE: $(snapshot.secureFilePath)
+                        RELEASE_PACKAGE: $(Agent.TempDirectory)/pharmashield-release.zip
+                        SOURCE_VERSION: $(Build.SourceVersion)
+                        PHARMASHIELD_DATA_MODE: snapshot
+                    - task: AzureCLI@2
+                      displayName: Deploy through workload identity federation
+                      inputs:
+                        azureSubscription: ${{ parameters.azureServiceConnection }}
+                        scriptType: bash
+                        scriptLocation: inlineScript
+                        inlineScript: |
+                          set -euo pipefail
+                          az webapp show --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" --output none
+                          az webapp deploy --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" \
+                            --src-path "$RELEASE_PACKAGE" --type zip --timeout 1200000 \
+                            --output none --only-show-errors
+                      env:
+                        RESOURCE_GROUP: $(azureResourceGroup)
+                        APP_NAME: $(azureWebAppName)
+                        RELEASE_PACKAGE: $(Agent.TempDirectory)/pharmashield-release.zip
+                    - bash: |
+                        set -euo pipefail
+                        backend/.venv/bin/python scripts/smoke_deployment.py --url "$APP_URL"
+                      displayName: Verify health and authentication after deployment
+                      env:
+                        APP_URL: $(applicationUrl)

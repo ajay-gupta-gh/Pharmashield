@@ -129,7 +129,10 @@ export function DataOpsPage() {
             {data.quarantine_reasons.length > 0 ? (
               <EChartsPanel option={quarantineOption} height={260} />
             ) : (
-              <EmptyState title="No quarantine breakdown available" description="Either no rows are quarantined or no reason column was found." />
+              <EmptyState
+                title={data.summary.quarantined_records === 0 ? "No quarantined records" : "Rejection reasons pending"}
+                description={data.summary.quarantined_records === 0 ? "The exported quarantine table is empty. All recorded sales passed the validation stage." : "The export needs a rejection-reason column to show this breakdown."}
+              />
             )}
           </CardContent>
         </Card>

@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 import logging
+import base64
+import binascii
+import secrets
 import time
 import uuid
+from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from app.cache import TTLCache
 from app.config import Settings, get_settings
@@ -21,6 +25,11 @@ logger = logging.getLogger(__name__)
 
 def create_app(settings: Optional[Settings] = None, data_service: Optional[PharmaShieldDataService] = None) -> FastAPI:
     cfg = settings or get_settings()
+    if cfg.require_auth and (not cfg.web_username or not cfg.web_password):
+        raise ValueError("Dashboard authentication requires PHARMASHIELD_WEB_USERNAME and PHARMASHIELD_WEB_PASSWORD")
+    static_directory = Path(cfg.static_directory).resolve() if cfg.static_directory else None
+    if static_directory and not (static_directory / "index.html").is_file():
+        raise ValueError("PHARMASHIELD_STATIC_DIR must contain the built frontend index.html")
     configure_logging(
         level=cfg.log_level,
         extra_secrets=[cfg.databricks_token] if cfg.databricks_token else [],
@@ -94,6 +103,26 @@ def create_app(settings: Optional[Settings] = None, data_service: Optional[Pharm
                 },
             )
 
+    @app.middleware("http")
+    async def dashboard_authentication(request: Request, call_next):
+        if cfg.require_auth and request.url.path != "/healthz":
+            username, password = "", ""
+            scheme, _, encoded = request.headers.get("Authorization", "").partition(" ")
+            if scheme.lower() == "basic":
+                try:
+                    username, _, password = base64.b64decode(encoded, validate=True).decode("utf-8").partition(":")
+                except (binascii.Error, UnicodeError, ValueError):
+                    pass
+            username_valid = secrets.compare_digest(username.encode(), cfg.web_username.encode())
+            password_valid = secrets.compare_digest(password.encode(), cfg.web_password.encode())
+            if not (username_valid and password_valid):
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "Sign in to PharmaShield AI"},
+                    headers={"WWW-Authenticate": 'Basic realm="PharmaShield AI", charset="UTF-8"', "Cache-Control": "no-store"},
+                )
+        return await call_next(request)
+
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):
         return JSONResponse(
@@ -110,6 +139,8 @@ def create_app(settings: Optional[Settings] = None, data_service: Optional[Pharm
 
     @app.get("/", include_in_schema=False)
     def root():
+        if static_directory:
+            return FileResponse(static_directory / "index.html")
         return {
             "service": "PharmaShield AI API",
             "version": cfg.app_version,
@@ -119,6 +150,23 @@ def create_app(settings: Optional[Settings] = None, data_service: Optional[Pharm
         }
 
     app.include_router(api_router)
+    @app.get("/healthz", include_in_schema=False)
+    def deployment_health():
+        return {"status": "ok"}
+
+    if static_directory:
+        @app.get("/{path:path}", include_in_schema=False)
+        def frontend(path: str):
+            if path == "api" or path.startswith("api/"):
+                return JSONResponse(status_code=404, content={"detail": "Not Found"})
+            candidate = (static_directory / path).resolve()
+            if not candidate.is_relative_to(static_directory):
+                return JSONResponse(status_code=404, content={"detail": "Not Found"})
+            if candidate.is_file():
+                return FileResponse(candidate)
+            if path.startswith("assets/") or candidate.suffix:
+                return JSONResponse(status_code=404, content={"detail": "Not Found"})
+            return FileResponse(static_directory / "index.html")
     logger.info("PharmaShield AI backend initialized: %s", cfg.safe_summary())
     return app
 

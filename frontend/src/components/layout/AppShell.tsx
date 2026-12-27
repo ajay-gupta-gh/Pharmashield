@@ -122,7 +122,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span className="font-mono text-teal-300">{health?.catalog ?? "pharmashield"}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-slate-400">Model</span>
+          <span className="text-slate-400">Baseline model</span>
           <span className="font-mono text-slate-200">XGBoost v1</span>
         </div>
         <p className="pt-1 text-[10px] leading-relaxed text-slate-400">

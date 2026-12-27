@@ -23,7 +23,7 @@ def test_settings_placeholder_detection(tmp_path):
 
 
 def test_settings_safe_summary_hides_token(tmp_path):
-    secret = "dapi1234567890abcdef1234567890abcdef"
+    secret = "unit-test-credential-summary"
     s = Settings(
         databricks_server_hostname="adb-7405608494492851.11.azuredatabricks.net",
         databricks_http_path="/sql/1.0/warehouses/abc123",
@@ -51,7 +51,7 @@ def test_ttl_cache_hit_and_expiry():
 
 
 def test_secret_redaction_filter():
-    secret = "dapiABCDEFGHIJKLMNOPQRSTUVWXYZ123456"
+    secret = "unit-test-credential-redaction"
     flt = SecretRedactionFilter(extra_secrets=[secret])
     rec = logging.LogRecord("test", logging.INFO, "", 1, f"Connecting with token={secret}", (), None)
     assert flt.filter(rec) is True
