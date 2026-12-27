@@ -2,6 +2,10 @@
 
 Project: https://dev.azure.com/PharmaShield/PharmaShield
 
+Pipeline: [PharmaShield-CI-CD](https://dev.azure.com/PharmaShield/PharmaShield/_build?definitionId=1).
+
+For a release, open the pipeline, select **Run pipeline**, keep branch **main**, and enable **Deploy this tested main commit to production**. After Build succeeds, review the commit and approve the **pharmashield-production** environment check. Ordinary pushes and pull requests run CI automatically; they do not deploy.
+
 The source repository stays at https://github.com/ajay-gupta-gh/Pharmashield. Azure Pipelines uses `azure-pipelines.yml` to test and package each main update and pull request. Production delivery is an explicit **Run pipeline** choice with `deployProduction=true`, restricted to main. The production environment also requires its owner's approval. CI builds do not receive production data or Azure credentials.
 
 ## Pipeline stages
