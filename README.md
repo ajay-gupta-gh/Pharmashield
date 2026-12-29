@@ -101,6 +101,7 @@ npm run test:frontend
 
 ## Documentation
 
+- [Start here: Teammate Onboarding and Operating Guide](docs/teammate-guide.md) — every page, data sources, snapshot extraction, thresholds, MLOps, rollback, real-world transition, and CI/CD.
 - [Architecture Documentation](docs/architecture.md)
 - [REST API Reference](docs/api.md)
 - [Live Demo Walkthrough](docs/demo-walkthrough.md)
