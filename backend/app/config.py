@@ -70,6 +70,13 @@ class Settings:
         default_factory=lambda: os.getenv("LOG_LEVEL", "INFO").strip().upper() or "INFO"
     )
     app_version: str = "1.0.0"
+    openai_api_key: str = field(default_factory=lambda: os.getenv("OPENAI_API_KEY", "").strip(), repr=False)
+    assistant_provider: str = field(default_factory=lambda: os.getenv("PHARMASHIELD_ASSISTANT_PROVIDER", "local").strip().lower())
+    assistant_model: str = field(default_factory=lambda: os.getenv("PHARMASHIELD_ASSISTANT_MODEL", "gpt-5.4-mini").strip())
+
+    @property
+    def assistant_enabled(self) -> bool:
+        return self.assistant_provider in {"auto", "openai"} and _is_configured_value(self.openai_api_key)
 
     @property
     def cors_origins(self) -> List[str]:

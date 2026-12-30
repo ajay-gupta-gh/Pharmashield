@@ -6,6 +6,7 @@ import binascii
 import secrets
 import time
 import uuid
+from collections import deque
 from pathlib import Path
 from typing import Optional
 
@@ -18,6 +19,8 @@ from app.cache import TTLCache
 from app.config import Settings, get_settings
 from app.logging_config import configure_logging
 from app.routers.api import router as api_router
+from app.routers.assistant import router as assistant_router
+from app.services.assistant import AssistantService
 from app.services.data_service import PharmaShieldDataService
 
 logger = logging.getLogger(__name__)
@@ -32,7 +35,7 @@ def create_app(settings: Optional[Settings] = None, data_service: Optional[Pharm
         raise ValueError("PHARMASHIELD_STATIC_DIR must contain the built frontend index.html")
     configure_logging(
         level=cfg.log_level,
-        extra_secrets=[cfg.databricks_token] if cfg.databricks_token else [],
+        extra_secrets=[cfg.databricks_token, cfg.openai_api_key],
     )
 
     app = FastAPI(
@@ -51,12 +54,15 @@ def create_app(settings: Optional[Settings] = None, data_service: Optional[Pharm
     cache = TTLCache(ttl_seconds=cfg.cache_ttl_seconds)
     app.state.settings = cfg
     app.state.data_service = data_service or PharmaShieldDataService(settings=cfg, cache=cache)
+    app.state.assistant = AssistantService(cfg, app.state.data_service)
+    app.state.assistant_requests = deque(maxlen=12)
+    app.state.assistant_active = 0
 
     app.add_middleware(
         CORSMiddleware,
         allow_origins=cfg.cors_origins,
         allow_credentials=False,
-        allow_methods=["GET", "OPTIONS"],
+        allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Content-Type", "Accept"],
     )
 
@@ -150,6 +156,7 @@ def create_app(settings: Optional[Settings] = None, data_service: Optional[Pharm
         }
 
     app.include_router(api_router)
+    app.include_router(assistant_router)
     @app.get("/healthz", include_in_schema=False)
     def deployment_health():
         return {"status": "ok"}

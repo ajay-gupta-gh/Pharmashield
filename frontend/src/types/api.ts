@@ -436,3 +436,21 @@ export interface ArchitectureResponse {
   layers: Array<{ name: string; purpose: string; objects: string[] }>;
   phases: Array<{ phase: string; status: string; items: string[] }>;
 }
+export interface AssistantReply {
+  answer: string;
+  engine: "openai" | "local";
+  mode: string;
+  reference_date: string;
+  exported_at: string;
+  sources: { label: string; href: string }[];
+  evidence: { label: string; value: string; detail: string }[];
+  followups: string[];
+  warnings: string[];
+}
+
+export interface AssistantCapabilities {
+  engine: "openai" | "local";
+  mode: string;
+  notice: string;
+  starters: string[];
+}

@@ -6,6 +6,8 @@
 
 This guide describes the implementation that exists. Example calculations are labelled as examples. Recorded cloud results are historical observations, not a fresh cloud inspection on the date of this document. No warehouse or training job was started to prepare this guide.
 
+The new floating **Ask PharmaShield** panel is a local data guide. It explains supplier risk, potential regional surplus, shortage summaries and project rules without an external AI API. See [assistant usage, logic and limits](assistant.md). This local addition requires deployment before it appears on the hosted website.
+
 ## Contents
 
 1. [What the project is](#1-what-the-project-is)

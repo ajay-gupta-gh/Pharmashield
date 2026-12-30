@@ -101,6 +101,7 @@ npm run test:frontend
 
 ## Documentation
 
+- [PharmaShield Assistant](docs/assistant.md) — local data guide, supported questions, evidence, privacy and configuration. No AI API is required in the default local mode.
 - [Start here: Teammate Onboarding and Operating Guide](docs/teammate-guide.md) — every page, data sources, snapshot extraction, thresholds, MLOps, rollback, real-world transition, and CI/CD.
 - [Architecture Documentation](docs/architecture.md)
 - [REST API Reference](docs/api.md)
@@ -119,7 +120,7 @@ npm run test:frontend
 **Planned / Future Phases (Not Yet Implemented):**
 - External CDSCO / IDSP data ingestion.
 - Real regulatory qualification & audit evidence integration.
-- Generative AI supply chain copilot.
+- Document-search RAG and autonomous supply-chain copilot workflows (the local data guide is implemented).
 - Advanced autonomous recovery workflows with formal approval gates.
 
 ## Handoff alignment
@@ -132,4 +133,4 @@ Azure DevOps CI/CD uses [azure-pipelines.yml](azure-pipelines.yml) with separate
 
 Supplier totals count unique supplier IDs. Qualification requires all exported records for a supplier to carry a qualifying flag. Operational risk uses the highest observed severity for the supplier when counting high-risk suppliers. Predictions use the existing `quantity` column as actual demand. Warehouse details use the Silver inventory table, with Gold regional aggregates available as a fallback.
 
-External surveillance and regulatory feeds, Copilot/RAG, advanced supplier disruption prediction, Digital Twin simulation, multi-agent AI, federated learning, and autonomous FinOps remain future scope. Cold Chain IoT is excluded.
+External surveillance and regulatory feeds, document-search RAG, advanced supplier disruption prediction, Digital Twin simulation, multi-agent AI, federated learning, and autonomous FinOps remain future scope. Cold Chain IoT is excluded. The floating local assistant explains existing data and documented rules; it does not perform autonomous actions.

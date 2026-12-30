@@ -1,4 +1,6 @@
 import type {
+  AssistantCapabilities,
+  AssistantReply,
   ArchitectureResponse,
   DataQualityResponse,
   ExpiryResponse,
@@ -56,6 +58,19 @@ async function fetchJson<T>(path: string, params?: QueryParams): Promise<T> {
 }
 
 export const api = {
+  assistantCapabilities: () => fetchJson<AssistantCapabilities>("/api/assistant/capabilities"),
+  assistantChat: async (message: string, history: { role: "user" | "assistant"; content: string }[], page: string, signal?: AbortSignal): Promise<AssistantReply> => {
+    const response = await fetch(`${API_BASE}/api/assistant/chat`, {
+      method: "POST", signal,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ message, history, page }),
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      throw new Error(typeof body.detail === "string" ? body.detail : "Assistant couldn't answer. Please try again.");
+    }
+    return response.json();
+  },
   health: () => fetchJson<HealthResponse>("/api/health"),
   filters: () => fetchJson<FiltersResponse>("/api/filters"),
   overview: (params?: QueryParams) => fetchJson<OverviewResponse>("/api/overview", params),
