@@ -89,7 +89,8 @@ def potential_surplus(stock: List[Dict], forecasts: List[Dict], reference: str) 
 TOPIC_WORDS = {
     "supplier": r"supplier|vendor|sup[-_ ]?\d|qualified",
     "inventory": r"inventory|stock|excess|surplus|warehouse|zyada|jada|bacha|medicine.*kaha",
-    "forecast": r"forecast|predict|demand|lag|rolling|outbreak|disease",
+    "forecast": r"forecast|predict|demand|lag|rolling",
+    "disease": r"disease|outbreak|epidemic|\btb\b|dengue|chickenpox|bird.?flu|heatstroke",
     "shortage": r"shortage|stockout|deficit|kami|khatam",
     "transfer": r"transfer|redistribut|donor",
     "expiry": r"expir|wastage|fefo",
@@ -236,6 +237,7 @@ class AssistantService:
             fallback = ["**PharmaShield is a read-only supply-chain planning prototype.** Start with Overview, then use a medicine/region filter on the relevant page. All current data is synthetic. Recommendations need human review.\n\n" + "\n".join([
                 "• Executive Overview: stock, demand and risk at a glance.",
                 "• Demand Forecasting: historical demand and the next seven simulation days.",
+                "• Disease-aware Demand: official outbreak records and isolated synthetic-sales experiments.",
                 "• Shortage Intelligence: projected deficits by medicine and region.",
                 "• Inventory Management: warehouse stock and labelled buffer/reorder estimates.",
                 "• Redistribution: proposed transfers awaiting approval.",

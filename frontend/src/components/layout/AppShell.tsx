@@ -32,6 +32,7 @@ const NAV_GROUPS = [
     items: [
       { to: "/", label: "Executive Overview", icon: LayoutDashboard },
       { to: "/forecasting", label: "Demand Forecasting", icon: TrendingUp },
+      { to: "/disease-demand", label: "Disease-aware Demand", icon: Activity },
       { to: "/shortages", label: "Shortage Intelligence", icon: AlertTriangle },
       { to: "/inventory", label: "Inventory Management", icon: Boxes },
       { to: "/transfers", label: "Redistribution", icon: ArrowLeftRight },

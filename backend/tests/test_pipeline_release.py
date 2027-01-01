@@ -40,7 +40,7 @@ def test_release_attaches_valid_snapshot_without_changing_source_data(snapshot_s
         assert "snapshots/pharmashield.json" not in code.namelist()
 
 
-@pytest.mark.parametrize("entry", [".env", "../.env", "/absolute/path", "frontend/dist/../.env", "backend/app\\.env", "snapshots/pharmashield.json"])
+@pytest.mark.parametrize("entry", [".env", "../.env", "/absolute/path", "frontend/dist/../.env", "backend/app\\.env", "snapshots/pharmashield.json", "backend/app/data/private.json", "backend/app/data/raw-sales.csv"])
 def test_release_rejects_secret_unexpected_or_unsafe_code_entries(entry, snapshot_settings, code_package, tmp_path):
     module = load_script("prepare_release")
     with zipfile.ZipFile(code_package, "a") as code:
@@ -62,6 +62,18 @@ def test_release_rejects_mismatched_commit_and_invalid_snapshot(snapshot_setting
     with pytest.raises(ValueError, match="invalid"):
         module.compose_release(code_package, invalid, output, "a" * 40)
     assert not output.exists()
+
+
+def test_release_preserves_only_allowlisted_disease_assets(snapshot_settings, code_package, tmp_path):
+    module = load_script("prepare_release")
+    assets = {f"backend/app/data/{name}.json": json.dumps({"format_version": 1, "fixture": name})
+              for name in ["idsp_outbreaks", "disease_medicines", "disease_model"]}
+    with zipfile.ZipFile(code_package, "a") as archive:
+        for name, content in assets.items(): archive.writestr(name, content)
+    output = tmp_path / "release-with-disease.zip"
+    module.compose_release(code_package, snapshot_settings.snapshot_file, output, "a" * 40)
+    with zipfile.ZipFile(output) as archive:
+        for name, content in assets.items(): assert archive.read(name).decode() == content
 
 
 def test_code_only_packaging_requires_no_snapshot_and_excludes_private_files(tmp_path, monkeypatch, demo_settings):

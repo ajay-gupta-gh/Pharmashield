@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/lib/theme";
 import { AppShell } from "@/components/layout/AppShell";
 import { OverviewPage } from "@/pages/OverviewPage";
 import { ForecastingPage } from "@/pages/ForecastingPage";
+import { DiseaseDemandPage } from "@/pages/DiseaseDemandPage";
 import { ShortagesPage } from "@/pages/ShortagesPage";
 import { InventoryPage } from "@/pages/InventoryPage";
 import { TransfersPage } from "@/pages/TransfersPage";
@@ -32,6 +33,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<OverviewPage />} />
               <Route path="/forecasting" element={<ForecastingPage />} />
+              <Route path="/disease-demand" element={<DiseaseDemandPage />} />
               <Route path="/shortages" element={<ShortagesPage />} />
               <Route path="/inventory" element={<InventoryPage />} />
               <Route path="/transfers" element={<TransfersPage />} />

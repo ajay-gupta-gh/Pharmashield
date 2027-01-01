@@ -1,0 +1,6345 @@
+{
+  "format_version": 1,
+  "trained_at": "2027-01-01T06:41:44.613241+00:00",
+  "reference_date": "2025-12-31",
+  "training_start": "2025-01-01",
+  "sales_origin": "synthetic_existing_project_sales",
+  "source_sales_signature": "a5ad11768543bd9a9f68d4039c0e0a9edb60bf8da8c64c438bb41cb8a08ae796",
+  "outbreak_signature": "2939a42dc5fe5a06eeeb9cbd2359c572362a32cad0691d5973af9f71d81dd936",
+  "catalogue_signature": "6deb2fe74862428bbac04fda586ef479135ca197162ee41f003dac09b52f7e3e",
+  "sku_assignments": [
+    {
+      "source_medicine_id": "MED_001",
+      "demo_medicine_id": "DEMO-001",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_002",
+      "demo_medicine_id": "DEMO-002",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_003",
+      "demo_medicine_id": "DEMO-003",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_004",
+      "demo_medicine_id": "DEMO-004",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_005",
+      "demo_medicine_id": "DEMO-005",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_006",
+      "demo_medicine_id": "DEMO-006",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_007",
+      "demo_medicine_id": "DEMO-007",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_008",
+      "demo_medicine_id": "DEMO-008",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_009",
+      "demo_medicine_id": "DEMO-010",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_010",
+      "demo_medicine_id": "DEMO-011",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_011",
+      "demo_medicine_id": "DEMO-012",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_012",
+      "demo_medicine_id": "DEMO-013",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_013",
+      "demo_medicine_id": "DEMO-014",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_014",
+      "demo_medicine_id": "DEMO-015",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_015",
+      "demo_medicine_id": "DEMO-018",
+      "assignment_origin": "synthetic"
+    },
+    {
+      "source_medicine_id": "MED_016",
+      "demo_medicine_id": "DEMO-019",
+      "assignment_origin": "synthetic"
+    }
+  ],
+  "rows": 17184,
+  "series": 48,
+  "seed": 42,
+  "hyperparameters": {
+    "n_estimators": 150,
+    "max_depth": 4,
+    "learning_rate": 0.05
+  },
+  "trainer_environment": {
+    "python": "3.9.6",
+    "xgboost": "2.1.4",
+    "numpy": "2.0.2"
+  },
+  "local_model_weights": {
+    "acute_diarrhoeal_disease.ubj": "f9ee6c4c7ee970b67bf9170c4ae96a724908e17bd5767613a8b7f9ffb290449a",
+    "food_poisoning.ubj": "b0c2943901422ee2cf0d72e1627e5b5bfd415a079b2be7699a98181c42aa181d",
+    "sales_only.ubj": "349bb3689f209d17d42707e6851e17587442c6ed26aade33c78cfffcfdba63c8"
+  },
+  "base_features": [
+    "medicine_one_hot",
+    "region_one_hot",
+    "sales_lag_1",
+    "sales_lag_7",
+    "sales_rolling_mean_7",
+    "month",
+    "weekday"
+  ],
+  "outbreak_features": [
+    "log_reported_cases_7d",
+    "log_reported_cases_28d",
+    "recent_unique_reported_events_28d",
+    "any_prior_report_flag"
+  ],
+  "evaluation": {
+    "kind": "nonoverlapping_rolling_origin_recursive_7_day",
+    "origins": [
+      "2025-07-02",
+      "2025-07-30",
+      "2025-08-27",
+      "2025-09-24",
+      "2025-10-22",
+      "2025-11-19",
+      "2025-12-17"
+    ],
+    "clinical_mapping_verified": false,
+    "production_ready": false,
+    "future_report_policy": "No new reports after each forecast origin; observed reporting signals may decay."
+  },
+  "metrics": [
+    {
+      "disease": "Acute diarrhoeal disease",
+      "baseline": {
+        "wape": 8.1623,
+        "mae": 9.0164,
+        "rmse": 11.3613,
+        "rows": 2352
+      },
+      "augmented": {
+        "wape": 8.1395,
+        "mae": 8.9912,
+        "rmse": 11.333,
+        "rows": 2352
+      },
+      "by_region": [
+        {
+          "region": "Mumbai",
+          "baseline": {
+            "wape": 7.2116,
+            "mae": 8.6297,
+            "rmse": 10.8711,
+            "rows": 784
+          },
+          "augmented": {
+            "wape": 7.2209,
+            "mae": 8.6408,
+            "rmse": 10.8744,
+            "rows": 784
+          },
+          "exposed_evaluation_rows": 16
+        },
+        {
+          "region": "Hyderabad",
+          "baseline": {
+            "wape": 7.6706,
+            "mae": 8.9293,
+            "rmse": 11.243,
+            "rows": 784
+          },
+          "augmented": {
+            "wape": 7.617,
+            "mae": 8.8669,
+            "rmse": 11.1585,
+            "rows": 784
+          },
+          "exposed_evaluation_rows": 0
+        },
+        {
+          "region": "Bengaluru",
+          "baseline": {
+            "wape": 9.9564,
+            "mae": 9.4903,
+            "rmse": 11.9436,
+            "rows": 784
+          },
+          "augmented": {
+            "wape": 9.9309,
+            "mae": 9.466,
+            "rmse": 11.9393,
+            "rows": 784
+          },
+          "exposed_evaluation_rows": 0
+        }
+      ],
+      "improvement_pct": 0.279,
+      "minimum_material_improvement_pct": 5,
+      "material_improvement": false,
+      "preferred_in_simulation": "sales_only",
+      "unique_source_events": 2,
+      "unique_source_events_available_at_origin": 1,
+      "exposed_evaluation_rows": 16,
+      "production_ready": false
+    },
+    {
+      "disease": "Food poisoning",
+      "baseline": {
+        "wape": 8.1623,
+        "mae": 9.0164,
+        "rmse": 11.3613,
+        "rows": 2352
+      },
+      "augmented": {
+        "wape": 8.1589,
+        "mae": 9.0126,
+        "rmse": 11.3557,
+        "rows": 2352
+      },
+      "by_region": [
+        {
+          "region": "Mumbai",
+          "baseline": {
+            "wape": 7.2116,
+            "mae": 8.6297,
+            "rmse": 10.8711,
+            "rows": 784
+          },
+          "augmented": {
+            "wape": 7.2271,
+            "mae": 8.6482,
+            "rmse": 10.8912,
+            "rows": 784
+          },
+          "exposed_evaluation_rows": 0
+        },
+        {
+          "region": "Hyderabad",
+          "baseline": {
+            "wape": 7.6706,
+            "mae": 8.9293,
+            "rmse": 11.243,
+            "rows": 784
+          },
+          "augmented": {
+            "wape": 7.6564,
+            "mae": 8.9128,
+            "rmse": 11.2282,
+            "rows": 784
+          },
+          "exposed_evaluation_rows": 112
+        },
+        {
+          "region": "Bengaluru",
+          "baseline": {
+            "wape": 9.9564,
+            "mae": 9.4903,
+            "rmse": 11.9436,
+            "rows": 784
+          },
+          "augmented": {
+            "wape": 9.9422,
+            "mae": 9.4768,
+            "rmse": 11.9233,
+            "rows": 784
+          },
+          "exposed_evaluation_rows": 0
+        }
+      ],
+      "improvement_pct": 0.042,
+      "minimum_material_improvement_pct": 5,
+      "material_improvement": false,
+      "preferred_in_simulation": "sales_only",
+      "unique_source_events": 1,
+      "unique_source_events_available_at_origin": 1,
+      "exposed_evaluation_rows": 112,
+      "production_ready": false
+    }
+  ],
+  "forecasts": [
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 74.436,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 74.419,
+      "outbreak_context_units": 74.436
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 120.609,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 120.76,
+      "outbreak_context_units": 120.609
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 157.273,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 157.184,
+      "outbreak_context_units": 157.273
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 198.107,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 198.121,
+      "outbreak_context_units": 198.107
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 152.564,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 152.451,
+      "outbreak_context_units": 152.564
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 121.422,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 121.44,
+      "outbreak_context_units": 121.422
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 107.012,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 106.988,
+      "outbreak_context_units": 107.012
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 98.353,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 98.572,
+      "outbreak_context_units": 98.353
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 81.32,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 81.282,
+      "outbreak_context_units": 81.32
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 172.888,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 172.822,
+      "outbreak_context_units": 172.888
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 183.024,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 183.051,
+      "outbreak_context_units": 183.024
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 162.552,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 162.554,
+      "outbreak_context_units": 162.552
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 53.16,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 53.415,
+      "outbreak_context_units": 53.16
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 121.133,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 121.109,
+      "outbreak_context_units": 121.133
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 140.342,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 140.318,
+      "outbreak_context_units": 140.342
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 89.043,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 88.986,
+      "outbreak_context_units": 89.043
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 176.282,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 176.324,
+      "outbreak_context_units": 176.282
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 117.898,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 117.946,
+      "outbreak_context_units": 117.898
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 157.093,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 157.079,
+      "outbreak_context_units": 157.093
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 159.608,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 159.627,
+      "outbreak_context_units": 159.608
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 95.652,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 95.564,
+      "outbreak_context_units": 95.652
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 54.041,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 53.275,
+      "outbreak_context_units": 54.041
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 125.747,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.796,
+      "outbreak_context_units": 125.747
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 116.007,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 116.047,
+      "outbreak_context_units": 116.007
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 67.867,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 68.019,
+      "outbreak_context_units": 67.867
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 130.739,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 130.715,
+      "outbreak_context_units": 130.739
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 182.351,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 182.416,
+      "outbreak_context_units": 182.351
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 122.17,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 122.297,
+      "outbreak_context_units": 122.17
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 104.792,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 104.804,
+      "outbreak_context_units": 104.792
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 85.584,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 85.534,
+      "outbreak_context_units": 85.584
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 52.467,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 52.643,
+      "outbreak_context_units": 52.467
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 122.074,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 122.049,
+      "outbreak_context_units": 122.074
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 164.858,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 164.824,
+      "outbreak_context_units": 164.858
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 152.423,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 152.386,
+      "outbreak_context_units": 152.423
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 145.598,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 145.645,
+      "outbreak_context_units": 145.598
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 70.753,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 70.754,
+      "outbreak_context_units": 70.753
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 142.89,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 142.719,
+      "outbreak_context_units": 142.89
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 79.728,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 79.692,
+      "outbreak_context_units": 79.728
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 124.749,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.715,
+      "outbreak_context_units": 124.749
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 72.237,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 72.181,
+      "outbreak_context_units": 72.237
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 53.894,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 53.145,
+      "outbreak_context_units": 53.894
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 124.788,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.764,
+      "outbreak_context_units": 124.788
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 104.487,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 104.48,
+      "outbreak_context_units": 104.487
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 90.83,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 91.118,
+      "outbreak_context_units": 90.83
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 166.248,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 166.233,
+      "outbreak_context_units": 166.248
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 86.041,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 85.946,
+      "outbreak_context_units": 86.041
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 193.025,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 193.025,
+      "outbreak_context_units": 193.025
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 192.211,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 192.205,
+      "outbreak_context_units": 192.211
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 78.459,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 78.248,
+      "outbreak_context_units": 78.459
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 118.594,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 118.615,
+      "outbreak_context_units": 118.594
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 159.708,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 159.663,
+      "outbreak_context_units": 159.708
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 200.338,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 200.208,
+      "outbreak_context_units": 200.338
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 152.494,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 152.451,
+      "outbreak_context_units": 152.494
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 121.107,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 121.118,
+      "outbreak_context_units": 121.107
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 107.012,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 106.999,
+      "outbreak_context_units": 107.012
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 102.413,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 102.575,
+      "outbreak_context_units": 102.413
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 81.132,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 81.12,
+      "outbreak_context_units": 81.132
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 175.127,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 175.075,
+      "outbreak_context_units": 175.127
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 183.97,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 183.997,
+      "outbreak_context_units": 183.97
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 162.171,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 161.849,
+      "outbreak_context_units": 162.171
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 54.151,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 54.41,
+      "outbreak_context_units": 54.151
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 121.107,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 121.118,
+      "outbreak_context_units": 121.107
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 143.263,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 143.012,
+      "outbreak_context_units": 143.263
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 89.931,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 89.946,
+      "outbreak_context_units": 89.931
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 176.141,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 176.2,
+      "outbreak_context_units": 176.141
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 118.594,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 118.615,
+      "outbreak_context_units": 118.594
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 157.255,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 157.376,
+      "outbreak_context_units": 157.255
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 159.742,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 159.866,
+      "outbreak_context_units": 159.742
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 98.268,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.268
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 53.336,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 53.595,
+      "outbreak_context_units": 53.336
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 125.747,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.796,
+      "outbreak_context_units": 125.747
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 117.93,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 117.979,
+      "outbreak_context_units": 117.93
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 70.348,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 70.347,
+      "outbreak_context_units": 70.348
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 130.652,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 130.627,
+      "outbreak_context_units": 130.652
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 182.375,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 182.473,
+      "outbreak_context_units": 182.375
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 120.95,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 120.947,
+      "outbreak_context_units": 120.95
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 103.714,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.734,
+      "outbreak_context_units": 103.714
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 84.859,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 84.823,
+      "outbreak_context_units": 84.859
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 52.615,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 52.793,
+      "outbreak_context_units": 52.615
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 122.047,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 122.068,
+      "outbreak_context_units": 122.047
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 164.161,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 164.239,
+      "outbreak_context_units": 164.161
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 152.253,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 152.109,
+      "outbreak_context_units": 152.253
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 147.395,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 147.523,
+      "outbreak_context_units": 147.395
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 70.459,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 70.434,
+      "outbreak_context_units": 70.459
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 141.037,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 140.989,
+      "outbreak_context_units": 141.037
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 78.269,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 78.305,
+      "outbreak_context_units": 78.269
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 125.768,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.789,
+      "outbreak_context_units": 125.768
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 71.772,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 71.89,
+      "outbreak_context_units": 71.772
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 55.07,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 55.768,
+      "outbreak_context_units": 55.07
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 125.832,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.817,
+      "outbreak_context_units": 125.832
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 103.084,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 102.996,
+      "outbreak_context_units": 103.084
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 90.88,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 91.182,
+      "outbreak_context_units": 90.88
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 170.808,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 170.867,
+      "outbreak_context_units": 170.808
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 85.289,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 85.58,
+      "outbreak_context_units": 85.289
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 191.709,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 191.717,
+      "outbreak_context_units": 191.709
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 192.024,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 192.018,
+      "outbreak_context_units": 192.024
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 78.377,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 78.229,
+      "outbreak_context_units": 78.377
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 117.279,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 117.3,
+      "outbreak_context_units": 117.279
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 161.501,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 161.455,
+      "outbreak_context_units": 161.501
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 199.05,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 199.068,
+      "outbreak_context_units": 199.05
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 152.196,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 151.874,
+      "outbreak_context_units": 152.196
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 124.794,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.816,
+      "outbreak_context_units": 124.794
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 107.012,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 107.063,
+      "outbreak_context_units": 107.012
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 102.843,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.843
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 81.132,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 81.12,
+      "outbreak_context_units": 81.132
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 172.862,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 172.795,
+      "outbreak_context_units": 172.862
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 183.944,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 183.919,
+      "outbreak_context_units": 183.944
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 163.964,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 163.984,
+      "outbreak_context_units": 163.964
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 53.728,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 52.954,
+      "outbreak_context_units": 53.728
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 124.629,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.65,
+      "outbreak_context_units": 124.629
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 143.283,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 143.032,
+      "outbreak_context_units": 143.283
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 88.977,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 88.992,
+      "outbreak_context_units": 88.977
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 175.91,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 175.877,
+      "outbreak_context_units": 175.91
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 118.045,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 118.056,
+      "outbreak_context_units": 118.045
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 155.023,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 155.052,
+      "outbreak_context_units": 155.023
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 156.193,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 156.221,
+      "outbreak_context_units": 156.193
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 98.268,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.268
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 54.071,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 54.666,
+      "outbreak_context_units": 54.071
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 125.747,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.796,
+      "outbreak_context_units": 125.747
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 116.007,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 116.047,
+      "outbreak_context_units": 116.007
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 69.118,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 69.135,
+      "outbreak_context_units": 69.118
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 130.652,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 130.627,
+      "outbreak_context_units": 130.652
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 180.67,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 180.766,
+      "outbreak_context_units": 180.67
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 120.905,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 120.893,
+      "outbreak_context_units": 120.905
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 103.244,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.179,
+      "outbreak_context_units": 103.244
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 85.584,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 85.534,
+      "outbreak_context_units": 85.584
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 53.314,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 53.826,
+      "outbreak_context_units": 53.314
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 121.107,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 121.072,
+      "outbreak_context_units": 121.107
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 163.93,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 163.915,
+      "outbreak_context_units": 163.93
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 152.253,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 152.109,
+      "outbreak_context_units": 152.253
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 148.098,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 148.137,
+      "outbreak_context_units": 148.098
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 70.12,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 70.212,
+      "outbreak_context_units": 70.12
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 143.192,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 142.871,
+      "outbreak_context_units": 143.192
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 78.396,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 78.445,
+      "outbreak_context_units": 78.396
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 125.862,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.873,
+      "outbreak_context_units": 125.862
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 73.65,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 73.767,
+      "outbreak_context_units": 73.65
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 56.391,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 56.75,
+      "outbreak_context_units": 56.391
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 125.832,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.817,
+      "outbreak_context_units": 125.832
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 103.554,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.55,
+      "outbreak_context_units": 103.554
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 91.715,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 91.48,
+      "outbreak_context_units": 91.715
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 167.258,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 167.15,
+      "outbreak_context_units": 167.258
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 89.044,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 89.111,
+      "outbreak_context_units": 89.044
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 189.59,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 189.597,
+      "outbreak_context_units": 189.59
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 191.532,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 191.521,
+      "outbreak_context_units": 191.532
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 78.151,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 78.169,
+      "outbreak_context_units": 78.151
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 115.933,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 115.954,
+      "outbreak_context_units": 115.933
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 161.639,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 161.7,
+      "outbreak_context_units": 161.639
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 199.846,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 199.867,
+      "outbreak_context_units": 199.846
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 153.393,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 153.959,
+      "outbreak_context_units": 153.393
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 125.862,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.873,
+      "outbreak_context_units": 125.862
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 107.012,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 107.063,
+      "outbreak_context_units": 107.012
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 102.843,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.843
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 82.64,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 82.709,
+      "outbreak_context_units": 82.64
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 173.817,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 173.75,
+      "outbreak_context_units": 173.817
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 182.098,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 182.124,
+      "outbreak_context_units": 182.098
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 163.964,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 163.984,
+      "outbreak_context_units": 163.964
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 54.886,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 55.481,
+      "outbreak_context_units": 54.886
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 124.629,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.65,
+      "outbreak_context_units": 124.629
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 142.312,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 142.288,
+      "outbreak_context_units": 142.312
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 88.973,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 89.133,
+      "outbreak_context_units": 88.973
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 177.009,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 177.093,
+      "outbreak_context_units": 177.009
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 120.874,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 120.895,
+      "outbreak_context_units": 120.874
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 153.511,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 153.412,
+      "outbreak_context_units": 153.511
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 156.267,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 156.221,
+      "outbreak_context_units": 156.267
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 98.268,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.268
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 54.153,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 53.387,
+      "outbreak_context_units": 54.153
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 125.747,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.796,
+      "outbreak_context_units": 125.747
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 116.007,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 116.047,
+      "outbreak_context_units": 116.007
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 68.394,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 68.128,
+      "outbreak_context_units": 68.394
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 130.652,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 130.627,
+      "outbreak_context_units": 130.652
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 179.087,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 179.145,
+      "outbreak_context_units": 179.087
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 120.95,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 120.947,
+      "outbreak_context_units": 120.95
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 103.244,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.179,
+      "outbreak_context_units": 103.244
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 85.453,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 85.534,
+      "outbreak_context_units": 85.453
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 52.615,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 52.793,
+      "outbreak_context_units": 52.615
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 124.723,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.746,
+      "outbreak_context_units": 124.723
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 164.41,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 164.4,
+      "outbreak_context_units": 164.41
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 151.338,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 151.301,
+      "outbreak_context_units": 151.338
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 147.931,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 147.705,
+      "outbreak_context_units": 147.931
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 71.043,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 71.19,
+      "outbreak_context_units": 71.043
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 143.089,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 142.849,
+      "outbreak_context_units": 143.089
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 77.92,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 78.224,
+      "outbreak_context_units": 77.92
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 127.066,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 127.087,
+      "outbreak_context_units": 127.066
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 74.522,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 74.466,
+      "outbreak_context_units": 74.522
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 56.391,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 56.75,
+      "outbreak_context_units": 56.391
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 124.859,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.844,
+      "outbreak_context_units": 124.859
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 104.632,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 104.62,
+      "outbreak_context_units": 104.632
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 90.178,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 90.687,
+      "outbreak_context_units": 90.178
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 173.496,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 173.441,
+      "outbreak_context_units": 173.496
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 89.665,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 89.848,
+      "outbreak_context_units": 89.665
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 189.723,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 189.719,
+      "outbreak_context_units": 189.723
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 191.683,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 191.691,
+      "outbreak_context_units": 191.683
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 77.912,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 77.938,
+      "outbreak_context_units": 77.912
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 114.321,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 114.342,
+      "outbreak_context_units": 114.321
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 159.572,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 159.557,
+      "outbreak_context_units": 159.572
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 202.835,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 202.605,
+      "outbreak_context_units": 202.835
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 153.463,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 153.399,
+      "outbreak_context_units": 153.463
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 125.768,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.789,
+      "outbreak_context_units": 125.768
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 107.012,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 107.063,
+      "outbreak_context_units": 107.012
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 102.843,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.843
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 83.441,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 83.338,
+      "outbreak_context_units": 83.441
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 176.111,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 175.94,
+      "outbreak_context_units": 176.111
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 182.414,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 182.321,
+      "outbreak_context_units": 182.414
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 164.169,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 164.116,
+      "outbreak_context_units": 164.169
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 55.347,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 57.975,
+      "outbreak_context_units": 55.347
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 124.629,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.65,
+      "outbreak_context_units": 124.629
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 143.739,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 143.811,
+      "outbreak_context_units": 143.739
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 90.286,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 90.301,
+      "outbreak_context_units": 90.286
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 176.141,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 176.2,
+      "outbreak_context_units": 176.141
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 117.374,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 117.385,
+      "outbreak_context_units": 117.374
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 153.599,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 153.526,
+      "outbreak_context_units": 153.599
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 157.05,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 157.079,
+      "outbreak_context_units": 157.05
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 98.268,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.268
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 53.372,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 53.633,
+      "outbreak_context_units": 53.372
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 127.045,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 127.095,
+      "outbreak_context_units": 127.045
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 117.353,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 117.393,
+      "outbreak_context_units": 117.353
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 70.183,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 69.774,
+      "outbreak_context_units": 70.183
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 131.952,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 131.918,
+      "outbreak_context_units": 131.952
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 179.866,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 179.811,
+      "outbreak_context_units": 179.866
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 121.044,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 121.032,
+      "outbreak_context_units": 121.044
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 103.244,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.179,
+      "outbreak_context_units": 103.244
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 84.859,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 84.823,
+      "outbreak_context_units": 84.859
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 52.615,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 52.793,
+      "outbreak_context_units": 52.615
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 124.629,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.65,
+      "outbreak_context_units": 124.629
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 166.513,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 166.591,
+      "outbreak_context_units": 166.513
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 151.378,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 151.353,
+      "outbreak_context_units": 151.378
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 151.207,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 151.206,
+      "outbreak_context_units": 151.207
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 71.043,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 71.19,
+      "outbreak_context_units": 71.043
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 140.674,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 140.292,
+      "outbreak_context_units": 140.674
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 78.05,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 78.224,
+      "outbreak_context_units": 78.05
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 127.092,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 127.068,
+      "outbreak_context_units": 127.092
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 77.486,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 77.649,
+      "outbreak_context_units": 77.486
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 57.401,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 56.652,
+      "outbreak_context_units": 57.401
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 125.334,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.476,
+      "outbreak_context_units": 125.334
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 104.632,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 104.62,
+      "outbreak_context_units": 104.632
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 90.744,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 90.96,
+      "outbreak_context_units": 90.744
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 170.603,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 170.569,
+      "outbreak_context_units": 170.603
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 90.14,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 90.121,
+      "outbreak_context_units": 90.14
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 190.212,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 190.032,
+      "outbreak_context_units": 190.212
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 192.39,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 192.2,
+      "outbreak_context_units": 192.39
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 78.408,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 78.309,
+      "outbreak_context_units": 78.408
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 113.914,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 113.925,
+      "outbreak_context_units": 113.914
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 159.708,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 159.663,
+      "outbreak_context_units": 159.708
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 201.749,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 201.57,
+      "outbreak_context_units": 201.749
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 152.494,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 152.49,
+      "outbreak_context_units": 152.494
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 125.862,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 127.172,
+      "outbreak_context_units": 125.862
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 107.012,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 106.988,
+      "outbreak_context_units": 107.012
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 102.843,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.843
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 83.451,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 83.421,
+      "outbreak_context_units": 83.451
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 174.604,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 174.676,
+      "outbreak_context_units": 174.604
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 182.365,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 182.411,
+      "outbreak_context_units": 182.365
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 164.156,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 164.177,
+      "outbreak_context_units": 164.156
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 59.429,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 59.688,
+      "outbreak_context_units": 59.429
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 124.794,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.816,
+      "outbreak_context_units": 124.794
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 143.213,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 143.321,
+      "outbreak_context_units": 143.213
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 90.286,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 90.301,
+      "outbreak_context_units": 90.286
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 176.701,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 176.805,
+      "outbreak_context_units": 176.701
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 118.594,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 118.615,
+      "outbreak_context_units": 118.594
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 153.903,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 153.922,
+      "outbreak_context_units": 153.903
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 157.23,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 157.184,
+      "outbreak_context_units": 157.23
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 98.268,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.268
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 54.071,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 54.666,
+      "outbreak_context_units": 54.071
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 130.625,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 130.444,
+      "outbreak_context_units": 130.625
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 118.573,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 118.623,
+      "outbreak_context_units": 118.573
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 70.623,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 70.537,
+      "outbreak_context_units": 70.623
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 133.831,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 133.803,
+      "outbreak_context_units": 133.831
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 179.116,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 179.165,
+      "outbreak_context_units": 179.116
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 124.661,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.659,
+      "outbreak_context_units": 124.661
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 103.244,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.179,
+      "outbreak_context_units": 103.244
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 85.71,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 85.674,
+      "outbreak_context_units": 85.71
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 53.314,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 53.826,
+      "outbreak_context_units": 53.314
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 124.723,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 124.746,
+      "outbreak_context_units": 124.723
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 167.309,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 167.368,
+      "outbreak_context_units": 167.309
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 148.228,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 147.912,
+      "outbreak_context_units": 148.228
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 148.339,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 148.245,
+      "outbreak_context_units": 148.339
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 71.507,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 71.482,
+      "outbreak_context_units": 71.507
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 140.958,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 141.129,
+      "outbreak_context_units": 140.958
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 79.958,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 80.008,
+      "outbreak_context_units": 79.958
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 127.092,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 127.068,
+      "outbreak_context_units": 127.092
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 73.949,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 73.968,
+      "outbreak_context_units": 73.949
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 57.345,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 56.652,
+      "outbreak_context_units": 57.345
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 125.334,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.476,
+      "outbreak_context_units": 125.334
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 104.632,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 104.62,
+      "outbreak_context_units": 104.632
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 90.754,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 92.003,
+      "outbreak_context_units": 90.754
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 171.491,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 171.55,
+      "outbreak_context_units": 171.491
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 91.32,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 91.306,
+      "outbreak_context_units": 91.32
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 190.247,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 190.196,
+      "outbreak_context_units": 190.247
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 192.256,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 192.215,
+      "outbreak_context_units": 192.256
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 78.526,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 78.378,
+      "outbreak_context_units": 78.526
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 116.028,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 116.039,
+      "outbreak_context_units": 116.028
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 161.347,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 161.376,
+      "outbreak_context_units": 161.347
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 201.231,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 201.053,
+      "outbreak_context_units": 201.231
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 153.537,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 153.399,
+      "outbreak_context_units": 153.537
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 129.862,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 130.232,
+      "outbreak_context_units": 129.862
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 107.012,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 107.063,
+      "outbreak_context_units": 107.012
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 102.843,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.843
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 82.84,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 82.779,
+      "outbreak_context_units": 82.84
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 174.52,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 174.545,
+      "outbreak_context_units": 174.52
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 182.365,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 182.411,
+      "outbreak_context_units": 182.365
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 164.361,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 164.474,
+      "outbreak_context_units": 164.361
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 58.95,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 58.191,
+      "outbreak_context_units": 58.95
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 125.768,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.789,
+      "outbreak_context_units": 125.768
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 144.027,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 143.321,
+      "outbreak_context_units": 144.027
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 89.104,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 89.133,
+      "outbreak_context_units": 89.104
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 177.353,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 177.457,
+      "outbreak_context_units": 177.353
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 118.688,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 118.699,
+      "outbreak_context_units": 118.688
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 157.05,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 157.079,
+      "outbreak_context_units": 157.05
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 157.23,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 157.184,
+      "outbreak_context_units": 157.23
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 98.268,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.268
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 55.366,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 55.955,
+      "outbreak_context_units": 55.366
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 125.773,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.777,
+      "outbreak_context_units": 125.773
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 118.024,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 118.064,
+      "outbreak_context_units": 118.024
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 70.058,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 70.166,
+      "outbreak_context_units": 70.058
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 133.467,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 133.246,
+      "outbreak_context_units": 133.467
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 178.995,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 179.034,
+      "outbreak_context_units": 178.995
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 125.705,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.702,
+      "outbreak_context_units": 125.705
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 104.792,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 104.804,
+      "outbreak_context_units": 104.792
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 85.584,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 85.534,
+      "outbreak_context_units": 85.584
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 53.314,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 53.826,
+      "outbreak_context_units": 53.314
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 125.768,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.789,
+      "outbreak_context_units": 125.768
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 167.309,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 167.368,
+      "outbreak_context_units": 167.309
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 152.312,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 152.279,
+      "outbreak_context_units": 152.312
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 148.496,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 148.658,
+      "outbreak_context_units": 148.496
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 71.389,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 72.545,
+      "outbreak_context_units": 71.389
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 140.279,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 140.231,
+      "outbreak_context_units": 140.279
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 80.936,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 80.98,
+      "outbreak_context_units": 80.936
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 127.092,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 127.068,
+      "outbreak_context_units": 127.092
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 73.903,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 73.886,
+      "outbreak_context_units": 73.903
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 57.226,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 57.925,
+      "outbreak_context_units": 57.226
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 125.832,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 125.817,
+      "outbreak_context_units": 125.832
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 104.632,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 104.62,
+      "outbreak_context_units": 104.632
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 90.744,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 90.96,
+      "outbreak_context_units": 90.744
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 171.286,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 171.253,
+      "outbreak_context_units": 171.286
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 90.004,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 89.991,
+      "outbreak_context_units": 90.004
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 188.438,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 188.839,
+      "outbreak_context_units": 188.438
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 192.389,
+      "disease": "Acute diarrhoeal disease",
+      "sales_only_units": 192.337,
+      "outbreak_context_units": 192.389
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 74.238,
+      "disease": "Food poisoning",
+      "sales_only_units": 74.419,
+      "outbreak_context_units": 74.238
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 121.036,
+      "disease": "Food poisoning",
+      "sales_only_units": 120.76,
+      "outbreak_context_units": 121.036
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 157.24,
+      "disease": "Food poisoning",
+      "sales_only_units": 157.184,
+      "outbreak_context_units": 157.24
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 198.023,
+      "disease": "Food poisoning",
+      "sales_only_units": 198.121,
+      "outbreak_context_units": 198.023
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 152.586,
+      "disease": "Food poisoning",
+      "sales_only_units": 152.451,
+      "outbreak_context_units": 152.586
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 120.916,
+      "disease": "Food poisoning",
+      "sales_only_units": 121.44,
+      "outbreak_context_units": 120.916
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 107.125,
+      "disease": "Food poisoning",
+      "sales_only_units": 106.988,
+      "outbreak_context_units": 107.125
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 98.431,
+      "disease": "Food poisoning",
+      "sales_only_units": 98.572,
+      "outbreak_context_units": 98.431
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 81.353,
+      "disease": "Food poisoning",
+      "sales_only_units": 81.282,
+      "outbreak_context_units": 81.353
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 172.677,
+      "disease": "Food poisoning",
+      "sales_only_units": 172.822,
+      "outbreak_context_units": 172.677
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 183.089,
+      "disease": "Food poisoning",
+      "sales_only_units": 183.051,
+      "outbreak_context_units": 183.089
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 162.755,
+      "disease": "Food poisoning",
+      "sales_only_units": 162.554,
+      "outbreak_context_units": 162.755
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 53.112,
+      "disease": "Food poisoning",
+      "sales_only_units": 53.415,
+      "outbreak_context_units": 53.112
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 121.016,
+      "disease": "Food poisoning",
+      "sales_only_units": 121.109,
+      "outbreak_context_units": 121.016
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 140.355,
+      "disease": "Food poisoning",
+      "sales_only_units": 140.318,
+      "outbreak_context_units": 140.355
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 89.04,
+      "disease": "Food poisoning",
+      "sales_only_units": 88.986,
+      "outbreak_context_units": 89.04
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 176.326,
+      "disease": "Food poisoning",
+      "sales_only_units": 176.324,
+      "outbreak_context_units": 176.326
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 118.044,
+      "disease": "Food poisoning",
+      "sales_only_units": 117.946,
+      "outbreak_context_units": 118.044
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 157.021,
+      "disease": "Food poisoning",
+      "sales_only_units": 157.079,
+      "outbreak_context_units": 157.021
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 159.703,
+      "disease": "Food poisoning",
+      "sales_only_units": 159.627,
+      "outbreak_context_units": 159.703
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 95.671,
+      "disease": "Food poisoning",
+      "sales_only_units": 95.564,
+      "outbreak_context_units": 95.671
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 54.059,
+      "disease": "Food poisoning",
+      "sales_only_units": 53.275,
+      "outbreak_context_units": 54.059
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 125.86,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.796,
+      "outbreak_context_units": 125.86
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 116.095,
+      "disease": "Food poisoning",
+      "sales_only_units": 116.047,
+      "outbreak_context_units": 116.095
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 68.021,
+      "disease": "Food poisoning",
+      "sales_only_units": 68.019,
+      "outbreak_context_units": 68.021
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 130.72,
+      "disease": "Food poisoning",
+      "sales_only_units": 130.715,
+      "outbreak_context_units": 130.72
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 182.458,
+      "disease": "Food poisoning",
+      "sales_only_units": 182.416,
+      "outbreak_context_units": 182.458
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 121.712,
+      "disease": "Food poisoning",
+      "sales_only_units": 122.297,
+      "outbreak_context_units": 121.712
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 104.928,
+      "disease": "Food poisoning",
+      "sales_only_units": 104.804,
+      "outbreak_context_units": 104.928
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 85.385,
+      "disease": "Food poisoning",
+      "sales_only_units": 85.534,
+      "outbreak_context_units": 85.385
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 52.535,
+      "disease": "Food poisoning",
+      "sales_only_units": 52.643,
+      "outbreak_context_units": 52.535
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 122.146,
+      "disease": "Food poisoning",
+      "sales_only_units": 122.049,
+      "outbreak_context_units": 122.146
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 164.838,
+      "disease": "Food poisoning",
+      "sales_only_units": 164.824,
+      "outbreak_context_units": 164.838
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 152.532,
+      "disease": "Food poisoning",
+      "sales_only_units": 152.386,
+      "outbreak_context_units": 152.532
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 145.534,
+      "disease": "Food poisoning",
+      "sales_only_units": 145.645,
+      "outbreak_context_units": 145.534
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 70.701,
+      "disease": "Food poisoning",
+      "sales_only_units": 70.754,
+      "outbreak_context_units": 70.701
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 142.598,
+      "disease": "Food poisoning",
+      "sales_only_units": 142.719,
+      "outbreak_context_units": 142.598
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 79.61,
+      "disease": "Food poisoning",
+      "sales_only_units": 79.692,
+      "outbreak_context_units": 79.61
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 124.798,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.715,
+      "outbreak_context_units": 124.798
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 72.238,
+      "disease": "Food poisoning",
+      "sales_only_units": 72.181,
+      "outbreak_context_units": 72.238
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 53.873,
+      "disease": "Food poisoning",
+      "sales_only_units": 53.145,
+      "outbreak_context_units": 53.873
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 124.824,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.764,
+      "outbreak_context_units": 124.824
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 104.597,
+      "disease": "Food poisoning",
+      "sales_only_units": 104.48,
+      "outbreak_context_units": 104.597
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 91.149,
+      "disease": "Food poisoning",
+      "sales_only_units": 91.118,
+      "outbreak_context_units": 91.149
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 166.289,
+      "disease": "Food poisoning",
+      "sales_only_units": 166.233,
+      "outbreak_context_units": 166.289
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-01",
+      "predicted_units": 86.02,
+      "disease": "Food poisoning",
+      "sales_only_units": 85.946,
+      "outbreak_context_units": 86.02
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-01",
+      "predicted_units": 193.136,
+      "disease": "Food poisoning",
+      "sales_only_units": 193.025,
+      "outbreak_context_units": 193.136
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-01",
+      "predicted_units": 192.056,
+      "disease": "Food poisoning",
+      "sales_only_units": 192.205,
+      "outbreak_context_units": 192.056
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 78.287,
+      "disease": "Food poisoning",
+      "sales_only_units": 78.248,
+      "outbreak_context_units": 78.287
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 118.704,
+      "disease": "Food poisoning",
+      "sales_only_units": 118.615,
+      "outbreak_context_units": 118.704
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 159.719,
+      "disease": "Food poisoning",
+      "sales_only_units": 159.663,
+      "outbreak_context_units": 159.719
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 200.004,
+      "disease": "Food poisoning",
+      "sales_only_units": 200.208,
+      "outbreak_context_units": 200.004
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 152.586,
+      "disease": "Food poisoning",
+      "sales_only_units": 152.451,
+      "outbreak_context_units": 152.586
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 121.74,
+      "disease": "Food poisoning",
+      "sales_only_units": 121.118,
+      "outbreak_context_units": 121.74
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 107.111,
+      "disease": "Food poisoning",
+      "sales_only_units": 106.999,
+      "outbreak_context_units": 107.111
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 102.479,
+      "disease": "Food poisoning",
+      "sales_only_units": 102.575,
+      "outbreak_context_units": 102.479
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 81.142,
+      "disease": "Food poisoning",
+      "sales_only_units": 81.12,
+      "outbreak_context_units": 81.142
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 174.908,
+      "disease": "Food poisoning",
+      "sales_only_units": 175.075,
+      "outbreak_context_units": 174.908
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 183.83,
+      "disease": "Food poisoning",
+      "sales_only_units": 183.997,
+      "outbreak_context_units": 183.83
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 162.559,
+      "disease": "Food poisoning",
+      "sales_only_units": 161.849,
+      "outbreak_context_units": 162.559
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 54.079,
+      "disease": "Food poisoning",
+      "sales_only_units": 54.41,
+      "outbreak_context_units": 54.079
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 121.192,
+      "disease": "Food poisoning",
+      "sales_only_units": 121.118,
+      "outbreak_context_units": 121.192
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 142.996,
+      "disease": "Food poisoning",
+      "sales_only_units": 143.012,
+      "outbreak_context_units": 142.996
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 90.11,
+      "disease": "Food poisoning",
+      "sales_only_units": 89.946,
+      "outbreak_context_units": 90.11
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 176.192,
+      "disease": "Food poisoning",
+      "sales_only_units": 176.2,
+      "outbreak_context_units": 176.192
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 118.704,
+      "disease": "Food poisoning",
+      "sales_only_units": 118.615,
+      "outbreak_context_units": 118.704
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 157.344,
+      "disease": "Food poisoning",
+      "sales_only_units": 157.376,
+      "outbreak_context_units": 157.344
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 159.685,
+      "disease": "Food poisoning",
+      "sales_only_units": 159.866,
+      "outbreak_context_units": 159.685
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 98.239,
+      "disease": "Food poisoning",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.239
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 53.197,
+      "disease": "Food poisoning",
+      "sales_only_units": 53.595,
+      "outbreak_context_units": 53.197
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 125.86,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.796,
+      "outbreak_context_units": 125.86
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 118.043,
+      "disease": "Food poisoning",
+      "sales_only_units": 117.979,
+      "outbreak_context_units": 118.043
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 70.237,
+      "disease": "Food poisoning",
+      "sales_only_units": 70.347,
+      "outbreak_context_units": 70.237
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 130.723,
+      "disease": "Food poisoning",
+      "sales_only_units": 130.627,
+      "outbreak_context_units": 130.723
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 182.387,
+      "disease": "Food poisoning",
+      "sales_only_units": 182.473,
+      "outbreak_context_units": 182.387
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 120.94,
+      "disease": "Food poisoning",
+      "sales_only_units": 120.947,
+      "outbreak_context_units": 120.94
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 103.858,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.734,
+      "outbreak_context_units": 103.858
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 84.845,
+      "disease": "Food poisoning",
+      "sales_only_units": 84.823,
+      "outbreak_context_units": 84.845
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 52.651,
+      "disease": "Food poisoning",
+      "sales_only_units": 52.793,
+      "outbreak_context_units": 52.651
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 122.157,
+      "disease": "Food poisoning",
+      "sales_only_units": 122.068,
+      "outbreak_context_units": 122.157
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 164.207,
+      "disease": "Food poisoning",
+      "sales_only_units": 164.239,
+      "outbreak_context_units": 164.207
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 152.178,
+      "disease": "Food poisoning",
+      "sales_only_units": 152.109,
+      "outbreak_context_units": 152.178
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 147.465,
+      "disease": "Food poisoning",
+      "sales_only_units": 147.523,
+      "outbreak_context_units": 147.465
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 70.43,
+      "disease": "Food poisoning",
+      "sales_only_units": 70.434,
+      "outbreak_context_units": 70.43
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 141.069,
+      "disease": "Food poisoning",
+      "sales_only_units": 140.989,
+      "outbreak_context_units": 141.069
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 78.274,
+      "disease": "Food poisoning",
+      "sales_only_units": 78.305,
+      "outbreak_context_units": 78.274
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 125.877,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.789,
+      "outbreak_context_units": 125.877
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 71.795,
+      "disease": "Food poisoning",
+      "sales_only_units": 71.89,
+      "outbreak_context_units": 71.795
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 55.355,
+      "disease": "Food poisoning",
+      "sales_only_units": 55.768,
+      "outbreak_context_units": 55.355
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 125.893,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.817,
+      "outbreak_context_units": 125.893
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 103.088,
+      "disease": "Food poisoning",
+      "sales_only_units": 102.996,
+      "outbreak_context_units": 103.088
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 91.12,
+      "disease": "Food poisoning",
+      "sales_only_units": 91.182,
+      "outbreak_context_units": 91.12
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 170.794,
+      "disease": "Food poisoning",
+      "sales_only_units": 170.867,
+      "outbreak_context_units": 170.794
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-02",
+      "predicted_units": 85.478,
+      "disease": "Food poisoning",
+      "sales_only_units": 85.58,
+      "outbreak_context_units": 85.478
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-02",
+      "predicted_units": 191.695,
+      "disease": "Food poisoning",
+      "sales_only_units": 191.717,
+      "outbreak_context_units": 191.695
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-02",
+      "predicted_units": 191.748,
+      "disease": "Food poisoning",
+      "sales_only_units": 192.018,
+      "outbreak_context_units": 191.748
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 78.523,
+      "disease": "Food poisoning",
+      "sales_only_units": 78.229,
+      "outbreak_context_units": 78.523
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 117.389,
+      "disease": "Food poisoning",
+      "sales_only_units": 117.3,
+      "outbreak_context_units": 117.389
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 161.538,
+      "disease": "Food poisoning",
+      "sales_only_units": 161.455,
+      "outbreak_context_units": 161.538
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 198.807,
+      "disease": "Food poisoning",
+      "sales_only_units": 199.068,
+      "outbreak_context_units": 198.807
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 152.296,
+      "disease": "Food poisoning",
+      "sales_only_units": 151.874,
+      "outbreak_context_units": 152.296
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 124.904,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.816,
+      "outbreak_context_units": 124.904
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 107.125,
+      "disease": "Food poisoning",
+      "sales_only_units": 107.063,
+      "outbreak_context_units": 107.125
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 102.927,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.927
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 81.142,
+      "disease": "Food poisoning",
+      "sales_only_units": 81.12,
+      "outbreak_context_units": 81.142
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 172.677,
+      "disease": "Food poisoning",
+      "sales_only_units": 172.795,
+      "outbreak_context_units": 172.677
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 183.777,
+      "disease": "Food poisoning",
+      "sales_only_units": 183.919,
+      "outbreak_context_units": 183.777
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 164.252,
+      "disease": "Food poisoning",
+      "sales_only_units": 163.984,
+      "outbreak_context_units": 164.252
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 53.727,
+      "disease": "Food poisoning",
+      "sales_only_units": 52.954,
+      "outbreak_context_units": 53.727
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 124.739,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.65,
+      "outbreak_context_units": 124.739
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 143.008,
+      "disease": "Food poisoning",
+      "sales_only_units": 143.032,
+      "outbreak_context_units": 143.008
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 88.987,
+      "disease": "Food poisoning",
+      "sales_only_units": 88.992,
+      "outbreak_context_units": 88.987
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 175.753,
+      "disease": "Food poisoning",
+      "sales_only_units": 175.877,
+      "outbreak_context_units": 175.753
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 118.13,
+      "disease": "Food poisoning",
+      "sales_only_units": 118.056,
+      "outbreak_context_units": 118.13
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 155.02,
+      "disease": "Food poisoning",
+      "sales_only_units": 155.052,
+      "outbreak_context_units": 155.02
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 156.303,
+      "disease": "Food poisoning",
+      "sales_only_units": 156.221,
+      "outbreak_context_units": 156.303
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 98.239,
+      "disease": "Food poisoning",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.239
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 54.316,
+      "disease": "Food poisoning",
+      "sales_only_units": 54.666,
+      "outbreak_context_units": 54.316
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 125.86,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.796,
+      "outbreak_context_units": 125.86
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 116.095,
+      "disease": "Food poisoning",
+      "sales_only_units": 116.047,
+      "outbreak_context_units": 116.095
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 69.025,
+      "disease": "Food poisoning",
+      "sales_only_units": 69.135,
+      "outbreak_context_units": 69.025
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 130.723,
+      "disease": "Food poisoning",
+      "sales_only_units": 130.627,
+      "outbreak_context_units": 130.723
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 180.627,
+      "disease": "Food poisoning",
+      "sales_only_units": 180.766,
+      "outbreak_context_units": 180.627
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 121.009,
+      "disease": "Food poisoning",
+      "sales_only_units": 120.893,
+      "outbreak_context_units": 121.009
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 103.229,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.179,
+      "outbreak_context_units": 103.229
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 85.567,
+      "disease": "Food poisoning",
+      "sales_only_units": 85.534,
+      "outbreak_context_units": 85.567
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 53.735,
+      "disease": "Food poisoning",
+      "sales_only_units": 53.826,
+      "outbreak_context_units": 53.735
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 121.136,
+      "disease": "Food poisoning",
+      "sales_only_units": 121.072,
+      "outbreak_context_units": 121.136
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 163.883,
+      "disease": "Food poisoning",
+      "sales_only_units": 163.915,
+      "outbreak_context_units": 163.883
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 152.178,
+      "disease": "Food poisoning",
+      "sales_only_units": 152.109,
+      "outbreak_context_units": 152.178
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 147.828,
+      "disease": "Food poisoning",
+      "sales_only_units": 148.137,
+      "outbreak_context_units": 147.828
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 70.057,
+      "disease": "Food poisoning",
+      "sales_only_units": 70.212,
+      "outbreak_context_units": 70.057
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 142.977,
+      "disease": "Food poisoning",
+      "sales_only_units": 142.871,
+      "outbreak_context_units": 142.977
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 78.403,
+      "disease": "Food poisoning",
+      "sales_only_units": 78.445,
+      "outbreak_context_units": 78.403
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 125.947,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.873,
+      "outbreak_context_units": 125.947
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 73.673,
+      "disease": "Food poisoning",
+      "sales_only_units": 73.767,
+      "outbreak_context_units": 73.673
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 56.292,
+      "disease": "Food poisoning",
+      "sales_only_units": 56.75,
+      "outbreak_context_units": 56.292
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 125.893,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.817,
+      "outbreak_context_units": 125.893
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 103.716,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.55,
+      "outbreak_context_units": 103.716
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 91.471,
+      "disease": "Food poisoning",
+      "sales_only_units": 91.48,
+      "outbreak_context_units": 91.471
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 167.191,
+      "disease": "Food poisoning",
+      "sales_only_units": 167.15,
+      "outbreak_context_units": 167.191
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-03",
+      "predicted_units": 89.295,
+      "disease": "Food poisoning",
+      "sales_only_units": 89.111,
+      "outbreak_context_units": 89.295
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-03",
+      "predicted_units": 189.601,
+      "disease": "Food poisoning",
+      "sales_only_units": 189.597,
+      "outbreak_context_units": 189.601
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-03",
+      "predicted_units": 191.466,
+      "disease": "Food poisoning",
+      "sales_only_units": 191.521,
+      "outbreak_context_units": 191.466
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 77.928,
+      "disease": "Food poisoning",
+      "sales_only_units": 78.169,
+      "outbreak_context_units": 77.928
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 116.043,
+      "disease": "Food poisoning",
+      "sales_only_units": 115.954,
+      "outbreak_context_units": 116.043
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 161.705,
+      "disease": "Food poisoning",
+      "sales_only_units": 161.7,
+      "outbreak_context_units": 161.705
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 199.785,
+      "disease": "Food poisoning",
+      "sales_only_units": 199.867,
+      "outbreak_context_units": 199.785
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 153.376,
+      "disease": "Food poisoning",
+      "sales_only_units": 153.959,
+      "outbreak_context_units": 153.376
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 125.947,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.873,
+      "outbreak_context_units": 125.947
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 107.125,
+      "disease": "Food poisoning",
+      "sales_only_units": 107.063,
+      "outbreak_context_units": 107.125
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 102.927,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.927
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 82.539,
+      "disease": "Food poisoning",
+      "sales_only_units": 82.709,
+      "outbreak_context_units": 82.539
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 173.632,
+      "disease": "Food poisoning",
+      "sales_only_units": 173.75,
+      "outbreak_context_units": 173.632
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 181.984,
+      "disease": "Food poisoning",
+      "sales_only_units": 182.124,
+      "outbreak_context_units": 181.984
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 164.419,
+      "disease": "Food poisoning",
+      "sales_only_units": 163.984,
+      "outbreak_context_units": 164.419
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 55.198,
+      "disease": "Food poisoning",
+      "sales_only_units": 55.481,
+      "outbreak_context_units": 55.198
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 124.739,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.65,
+      "outbreak_context_units": 124.739
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 142.325,
+      "disease": "Food poisoning",
+      "sales_only_units": 142.288,
+      "outbreak_context_units": 142.325
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 88.862,
+      "disease": "Food poisoning",
+      "sales_only_units": 89.133,
+      "outbreak_context_units": 88.862
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 176.958,
+      "disease": "Food poisoning",
+      "sales_only_units": 177.093,
+      "outbreak_context_units": 176.958
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 120.983,
+      "disease": "Food poisoning",
+      "sales_only_units": 120.895,
+      "outbreak_context_units": 120.983
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 153.535,
+      "disease": "Food poisoning",
+      "sales_only_units": 153.412,
+      "outbreak_context_units": 153.535
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 156.303,
+      "disease": "Food poisoning",
+      "sales_only_units": 156.221,
+      "outbreak_context_units": 156.303
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 98.239,
+      "disease": "Food poisoning",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.239
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 54.14,
+      "disease": "Food poisoning",
+      "sales_only_units": 53.387,
+      "outbreak_context_units": 54.14
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 125.86,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.796,
+      "outbreak_context_units": 125.86
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 116.095,
+      "disease": "Food poisoning",
+      "sales_only_units": 116.047,
+      "outbreak_context_units": 116.095
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 68.525,
+      "disease": "Food poisoning",
+      "sales_only_units": 68.128,
+      "outbreak_context_units": 68.525
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 130.723,
+      "disease": "Food poisoning",
+      "sales_only_units": 130.627,
+      "outbreak_context_units": 130.723
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 179.234,
+      "disease": "Food poisoning",
+      "sales_only_units": 179.145,
+      "outbreak_context_units": 179.234
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 121.078,
+      "disease": "Food poisoning",
+      "sales_only_units": 120.947,
+      "outbreak_context_units": 121.078
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 103.229,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.179,
+      "outbreak_context_units": 103.229
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 85.315,
+      "disease": "Food poisoning",
+      "sales_only_units": 85.534,
+      "outbreak_context_units": 85.315
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 52.651,
+      "disease": "Food poisoning",
+      "sales_only_units": 52.793,
+      "outbreak_context_units": 52.651
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 124.644,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.746,
+      "outbreak_context_units": 124.644
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 164.151,
+      "disease": "Food poisoning",
+      "sales_only_units": 164.4,
+      "outbreak_context_units": 164.151
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 151.448,
+      "disease": "Food poisoning",
+      "sales_only_units": 151.301,
+      "outbreak_context_units": 151.448
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 147.846,
+      "disease": "Food poisoning",
+      "sales_only_units": 147.705,
+      "outbreak_context_units": 147.846
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 71.035,
+      "disease": "Food poisoning",
+      "sales_only_units": 71.19,
+      "outbreak_context_units": 71.035
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 142.309,
+      "disease": "Food poisoning",
+      "sales_only_units": 142.849,
+      "outbreak_context_units": 142.309
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 77.79,
+      "disease": "Food poisoning",
+      "sales_only_units": 78.224,
+      "outbreak_context_units": 77.79
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 127.176,
+      "disease": "Food poisoning",
+      "sales_only_units": 127.087,
+      "outbreak_context_units": 127.176
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 74.523,
+      "disease": "Food poisoning",
+      "sales_only_units": 74.466,
+      "outbreak_context_units": 74.523
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 56.292,
+      "disease": "Food poisoning",
+      "sales_only_units": 56.75,
+      "outbreak_context_units": 56.292
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 124.92,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.844,
+      "outbreak_context_units": 124.92
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 104.786,
+      "disease": "Food poisoning",
+      "sales_only_units": 104.62,
+      "outbreak_context_units": 104.786
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 90.384,
+      "disease": "Food poisoning",
+      "sales_only_units": 90.687,
+      "outbreak_context_units": 90.384
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 173.305,
+      "disease": "Food poisoning",
+      "sales_only_units": 173.441,
+      "outbreak_context_units": 173.305
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-04",
+      "predicted_units": 89.709,
+      "disease": "Food poisoning",
+      "sales_only_units": 89.848,
+      "outbreak_context_units": 89.709
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-04",
+      "predicted_units": 189.654,
+      "disease": "Food poisoning",
+      "sales_only_units": 189.719,
+      "outbreak_context_units": 189.654
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-04",
+      "predicted_units": 191.695,
+      "disease": "Food poisoning",
+      "sales_only_units": 191.691,
+      "outbreak_context_units": 191.695
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 77.748,
+      "disease": "Food poisoning",
+      "sales_only_units": 77.938,
+      "outbreak_context_units": 77.748
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 114.431,
+      "disease": "Food poisoning",
+      "sales_only_units": 114.342,
+      "outbreak_context_units": 114.431
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 159.499,
+      "disease": "Food poisoning",
+      "sales_only_units": 159.557,
+      "outbreak_context_units": 159.499
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 202.721,
+      "disease": "Food poisoning",
+      "sales_only_units": 202.605,
+      "outbreak_context_units": 202.721
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 153.535,
+      "disease": "Food poisoning",
+      "sales_only_units": 153.399,
+      "outbreak_context_units": 153.535
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 125.877,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.789,
+      "outbreak_context_units": 125.877
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 107.125,
+      "disease": "Food poisoning",
+      "sales_only_units": 107.063,
+      "outbreak_context_units": 107.125
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 102.927,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.927
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 83.35,
+      "disease": "Food poisoning",
+      "sales_only_units": 83.338,
+      "outbreak_context_units": 83.35
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 176.001,
+      "disease": "Food poisoning",
+      "sales_only_units": 175.94,
+      "outbreak_context_units": 176.001
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 182.447,
+      "disease": "Food poisoning",
+      "sales_only_units": 182.321,
+      "outbreak_context_units": 182.447
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 164.96,
+      "disease": "Food poisoning",
+      "sales_only_units": 164.116,
+      "outbreak_context_units": 164.96
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 57.735,
+      "disease": "Food poisoning",
+      "sales_only_units": 57.975,
+      "outbreak_context_units": 57.735
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 124.739,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.65,
+      "outbreak_context_units": 124.739
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 143.71,
+      "disease": "Food poisoning",
+      "sales_only_units": 143.811,
+      "outbreak_context_units": 143.71
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 90.295,
+      "disease": "Food poisoning",
+      "sales_only_units": 90.301,
+      "outbreak_context_units": 90.295
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 176.192,
+      "disease": "Food poisoning",
+      "sales_only_units": 176.2,
+      "outbreak_context_units": 176.192
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 117.459,
+      "disease": "Food poisoning",
+      "sales_only_units": 117.385,
+      "outbreak_context_units": 117.459
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 153.596,
+      "disease": "Food poisoning",
+      "sales_only_units": 153.526,
+      "outbreak_context_units": 153.596
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 157.021,
+      "disease": "Food poisoning",
+      "sales_only_units": 157.079,
+      "outbreak_context_units": 157.021
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 98.239,
+      "disease": "Food poisoning",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.239
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 53.232,
+      "disease": "Food poisoning",
+      "sales_only_units": 53.633,
+      "outbreak_context_units": 53.232
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 127.158,
+      "disease": "Food poisoning",
+      "sales_only_units": 127.095,
+      "outbreak_context_units": 127.158
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 117.441,
+      "disease": "Food poisoning",
+      "sales_only_units": 117.393,
+      "outbreak_context_units": 117.441
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 70.086,
+      "disease": "Food poisoning",
+      "sales_only_units": 69.774,
+      "outbreak_context_units": 70.086
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 131.91,
+      "disease": "Food poisoning",
+      "sales_only_units": 131.918,
+      "outbreak_context_units": 131.91
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 179.941,
+      "disease": "Food poisoning",
+      "sales_only_units": 179.811,
+      "outbreak_context_units": 179.941
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 121.148,
+      "disease": "Food poisoning",
+      "sales_only_units": 121.032,
+      "outbreak_context_units": 121.148
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 103.229,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.179,
+      "outbreak_context_units": 103.229
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 84.845,
+      "disease": "Food poisoning",
+      "sales_only_units": 84.823,
+      "outbreak_context_units": 84.845
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 52.651,
+      "disease": "Food poisoning",
+      "sales_only_units": 52.793,
+      "outbreak_context_units": 52.651
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 124.739,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.65,
+      "outbreak_context_units": 124.739
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 166.56,
+      "disease": "Food poisoning",
+      "sales_only_units": 166.591,
+      "outbreak_context_units": 166.56
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 151.495,
+      "disease": "Food poisoning",
+      "sales_only_units": 151.353,
+      "outbreak_context_units": 151.495
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 150.986,
+      "disease": "Food poisoning",
+      "sales_only_units": 151.206,
+      "outbreak_context_units": 150.986
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 71.035,
+      "disease": "Food poisoning",
+      "sales_only_units": 71.19,
+      "outbreak_context_units": 71.035
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 140.248,
+      "disease": "Food poisoning",
+      "sales_only_units": 140.292,
+      "outbreak_context_units": 140.248
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 78.043,
+      "disease": "Food poisoning",
+      "sales_only_units": 78.224,
+      "outbreak_context_units": 78.043
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 127.165,
+      "disease": "Food poisoning",
+      "sales_only_units": 127.068,
+      "outbreak_context_units": 127.165
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 77.301,
+      "disease": "Food poisoning",
+      "sales_only_units": 77.649,
+      "outbreak_context_units": 77.301
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 57.35,
+      "disease": "Food poisoning",
+      "sales_only_units": 56.652,
+      "outbreak_context_units": 57.35
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 125.553,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.476,
+      "outbreak_context_units": 125.553
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 104.786,
+      "disease": "Food poisoning",
+      "sales_only_units": 104.62,
+      "outbreak_context_units": 104.786
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 90.887,
+      "disease": "Food poisoning",
+      "sales_only_units": 90.96,
+      "outbreak_context_units": 90.887
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 170.47,
+      "disease": "Food poisoning",
+      "sales_only_units": 170.569,
+      "outbreak_context_units": 170.47
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-05",
+      "predicted_units": 90.212,
+      "disease": "Food poisoning",
+      "sales_only_units": 90.121,
+      "outbreak_context_units": 90.212
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-05",
+      "predicted_units": 190.22,
+      "disease": "Food poisoning",
+      "sales_only_units": 190.032,
+      "outbreak_context_units": 190.22
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-05",
+      "predicted_units": 192.396,
+      "disease": "Food poisoning",
+      "sales_only_units": 192.2,
+      "outbreak_context_units": 192.396
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 78.309,
+      "disease": "Food poisoning",
+      "sales_only_units": 78.309,
+      "outbreak_context_units": 78.309
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 114.0,
+      "disease": "Food poisoning",
+      "sales_only_units": 113.925,
+      "outbreak_context_units": 114.0
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 159.719,
+      "disease": "Food poisoning",
+      "sales_only_units": 159.663,
+      "outbreak_context_units": 159.719
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 201.489,
+      "disease": "Food poisoning",
+      "sales_only_units": 201.57,
+      "outbreak_context_units": 201.489
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 152.586,
+      "disease": "Food poisoning",
+      "sales_only_units": 152.49,
+      "outbreak_context_units": 152.586
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 127.246,
+      "disease": "Food poisoning",
+      "sales_only_units": 127.172,
+      "outbreak_context_units": 127.246
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 107.125,
+      "disease": "Food poisoning",
+      "sales_only_units": 106.988,
+      "outbreak_context_units": 107.125
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 102.927,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.927
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 83.33,
+      "disease": "Food poisoning",
+      "sales_only_units": 83.421,
+      "outbreak_context_units": 83.33
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 174.667,
+      "disease": "Food poisoning",
+      "sales_only_units": 174.676,
+      "outbreak_context_units": 174.667
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 182.447,
+      "disease": "Food poisoning",
+      "sales_only_units": 182.411,
+      "outbreak_context_units": 182.447
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 164.419,
+      "disease": "Food poisoning",
+      "sales_only_units": 164.177,
+      "outbreak_context_units": 164.419
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 59.358,
+      "disease": "Food poisoning",
+      "sales_only_units": 59.688,
+      "outbreak_context_units": 59.358
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 124.904,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.816,
+      "outbreak_context_units": 124.904
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 143.144,
+      "disease": "Food poisoning",
+      "sales_only_units": 143.321,
+      "outbreak_context_units": 143.144
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 90.191,
+      "disease": "Food poisoning",
+      "sales_only_units": 90.301,
+      "outbreak_context_units": 90.191
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 176.771,
+      "disease": "Food poisoning",
+      "sales_only_units": 176.805,
+      "outbreak_context_units": 176.771
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 118.704,
+      "disease": "Food poisoning",
+      "sales_only_units": 118.615,
+      "outbreak_context_units": 118.704
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 153.896,
+      "disease": "Food poisoning",
+      "sales_only_units": 153.922,
+      "outbreak_context_units": 153.896
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 157.24,
+      "disease": "Food poisoning",
+      "sales_only_units": 157.184,
+      "outbreak_context_units": 157.24
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 98.239,
+      "disease": "Food poisoning",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.239
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 54.316,
+      "disease": "Food poisoning",
+      "sales_only_units": 54.666,
+      "outbreak_context_units": 54.316
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 130.666,
+      "disease": "Food poisoning",
+      "sales_only_units": 130.444,
+      "outbreak_context_units": 130.666
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 118.686,
+      "disease": "Food poisoning",
+      "sales_only_units": 118.623,
+      "outbreak_context_units": 118.686
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 70.417,
+      "disease": "Food poisoning",
+      "sales_only_units": 70.537,
+      "outbreak_context_units": 70.417
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 133.785,
+      "disease": "Food poisoning",
+      "sales_only_units": 133.803,
+      "outbreak_context_units": 133.785
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 179.229,
+      "disease": "Food poisoning",
+      "sales_only_units": 179.165,
+      "outbreak_context_units": 179.229
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 124.6,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.659,
+      "outbreak_context_units": 124.6
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 103.229,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.179,
+      "outbreak_context_units": 103.229
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 85.696,
+      "disease": "Food poisoning",
+      "sales_only_units": 85.674,
+      "outbreak_context_units": 85.696
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 53.735,
+      "disease": "Food poisoning",
+      "sales_only_units": 53.826,
+      "outbreak_context_units": 53.735
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 124.644,
+      "disease": "Food poisoning",
+      "sales_only_units": 124.746,
+      "outbreak_context_units": 124.644
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 167.295,
+      "disease": "Food poisoning",
+      "sales_only_units": 167.368,
+      "outbreak_context_units": 167.295
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 148.271,
+      "disease": "Food poisoning",
+      "sales_only_units": 147.912,
+      "outbreak_context_units": 148.271
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 148.015,
+      "disease": "Food poisoning",
+      "sales_only_units": 148.245,
+      "outbreak_context_units": 148.015
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 71.759,
+      "disease": "Food poisoning",
+      "sales_only_units": 71.482,
+      "outbreak_context_units": 71.759
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 140.702,
+      "disease": "Food poisoning",
+      "sales_only_units": 141.129,
+      "outbreak_context_units": 140.702
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 79.965,
+      "disease": "Food poisoning",
+      "sales_only_units": 80.008,
+      "outbreak_context_units": 79.965
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 127.165,
+      "disease": "Food poisoning",
+      "sales_only_units": 127.068,
+      "outbreak_context_units": 127.165
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 73.915,
+      "disease": "Food poisoning",
+      "sales_only_units": 73.968,
+      "outbreak_context_units": 73.915
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 57.35,
+      "disease": "Food poisoning",
+      "sales_only_units": 56.652,
+      "outbreak_context_units": 57.35
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 125.553,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.476,
+      "outbreak_context_units": 125.553
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 104.786,
+      "disease": "Food poisoning",
+      "sales_only_units": 104.62,
+      "outbreak_context_units": 104.786
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 91.998,
+      "disease": "Food poisoning",
+      "sales_only_units": 92.003,
+      "outbreak_context_units": 91.998
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 171.542,
+      "disease": "Food poisoning",
+      "sales_only_units": 171.55,
+      "outbreak_context_units": 171.542
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-06",
+      "predicted_units": 91.324,
+      "disease": "Food poisoning",
+      "sales_only_units": 91.306,
+      "outbreak_context_units": 91.324
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-06",
+      "predicted_units": 190.302,
+      "disease": "Food poisoning",
+      "sales_only_units": 190.196,
+      "outbreak_context_units": 190.302
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-06",
+      "predicted_units": 192.313,
+      "disease": "Food poisoning",
+      "sales_only_units": 192.215,
+      "outbreak_context_units": 192.313
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 78.673,
+      "disease": "Food poisoning",
+      "sales_only_units": 78.378,
+      "outbreak_context_units": 78.673
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 116.113,
+      "disease": "Food poisoning",
+      "sales_only_units": 116.039,
+      "outbreak_context_units": 116.113
+    },
+    {
+      "medicine_id": "DEMO-001",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 161.318,
+      "disease": "Food poisoning",
+      "sales_only_units": 161.376,
+      "outbreak_context_units": 161.318
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 200.971,
+      "disease": "Food poisoning",
+      "sales_only_units": 201.053,
+      "outbreak_context_units": 200.971
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 153.535,
+      "disease": "Food poisoning",
+      "sales_only_units": 153.399,
+      "outbreak_context_units": 153.535
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 130.378,
+      "disease": "Food poisoning",
+      "sales_only_units": 130.232,
+      "outbreak_context_units": 130.378
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 107.125,
+      "disease": "Food poisoning",
+      "sales_only_units": 107.063,
+      "outbreak_context_units": 107.125
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 102.927,
+      "disease": "Food poisoning",
+      "sales_only_units": 103.009,
+      "outbreak_context_units": 102.927
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 82.862,
+      "disease": "Food poisoning",
+      "sales_only_units": 82.779,
+      "outbreak_context_units": 82.862
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 174.543,
+      "disease": "Food poisoning",
+      "sales_only_units": 174.545,
+      "outbreak_context_units": 174.543
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 182.447,
+      "disease": "Food poisoning",
+      "sales_only_units": 182.411,
+      "outbreak_context_units": 182.447
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 164.743,
+      "disease": "Food poisoning",
+      "sales_only_units": 164.474,
+      "outbreak_context_units": 164.743
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 59.005,
+      "disease": "Food poisoning",
+      "sales_only_units": 58.191,
+      "outbreak_context_units": 59.005
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 125.877,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.789,
+      "outbreak_context_units": 125.877
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 143.144,
+      "disease": "Food poisoning",
+      "sales_only_units": 143.321,
+      "outbreak_context_units": 143.144
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 89.115,
+      "disease": "Food poisoning",
+      "sales_only_units": 89.133,
+      "outbreak_context_units": 89.115
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 177.498,
+      "disease": "Food poisoning",
+      "sales_only_units": 177.457,
+      "outbreak_context_units": 177.498
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 121.053,
+      "disease": "Food poisoning",
+      "sales_only_units": 118.699,
+      "outbreak_context_units": 121.053
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 157.021,
+      "disease": "Food poisoning",
+      "sales_only_units": 157.079,
+      "outbreak_context_units": 157.021
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 157.24,
+      "disease": "Food poisoning",
+      "sales_only_units": 157.184,
+      "outbreak_context_units": 157.24
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 98.239,
+      "disease": "Food poisoning",
+      "sales_only_units": 98.215,
+      "outbreak_context_units": 98.239
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 55.611,
+      "disease": "Food poisoning",
+      "sales_only_units": 55.955,
+      "outbreak_context_units": 55.611
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 125.849,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.777,
+      "outbreak_context_units": 125.849
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 118.112,
+      "disease": "Food poisoning",
+      "sales_only_units": 118.064,
+      "outbreak_context_units": 118.112
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 70.037,
+      "disease": "Food poisoning",
+      "sales_only_units": 70.166,
+      "outbreak_context_units": 70.037
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 133.564,
+      "disease": "Food poisoning",
+      "sales_only_units": 133.246,
+      "outbreak_context_units": 133.564
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 179.105,
+      "disease": "Food poisoning",
+      "sales_only_units": 179.034,
+      "outbreak_context_units": 179.105
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 125.834,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.702,
+      "outbreak_context_units": 125.834
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 104.928,
+      "disease": "Food poisoning",
+      "sales_only_units": 104.804,
+      "outbreak_context_units": 104.928
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 85.567,
+      "disease": "Food poisoning",
+      "sales_only_units": 85.534,
+      "outbreak_context_units": 85.567
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 53.735,
+      "disease": "Food poisoning",
+      "sales_only_units": 53.826,
+      "outbreak_context_units": 53.735
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 125.877,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.789,
+      "outbreak_context_units": 125.877
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 167.295,
+      "disease": "Food poisoning",
+      "sales_only_units": 167.368,
+      "outbreak_context_units": 167.295
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 152.351,
+      "disease": "Food poisoning",
+      "sales_only_units": 152.279,
+      "outbreak_context_units": 152.351
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 147.634,
+      "disease": "Food poisoning",
+      "sales_only_units": 148.658,
+      "outbreak_context_units": 147.634
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 72.48,
+      "disease": "Food poisoning",
+      "sales_only_units": 72.545,
+      "outbreak_context_units": 72.48
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 140.311,
+      "disease": "Food poisoning",
+      "sales_only_units": 140.231,
+      "outbreak_context_units": 140.311
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 81.014,
+      "disease": "Food poisoning",
+      "sales_only_units": 80.98,
+      "outbreak_context_units": 81.014
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 127.165,
+      "disease": "Food poisoning",
+      "sales_only_units": 127.068,
+      "outbreak_context_units": 127.165
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 73.799,
+      "disease": "Food poisoning",
+      "sales_only_units": 73.886,
+      "outbreak_context_units": 73.799
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 57.511,
+      "disease": "Food poisoning",
+      "sales_only_units": 57.925,
+      "outbreak_context_units": 57.511
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 125.893,
+      "disease": "Food poisoning",
+      "sales_only_units": 125.817,
+      "outbreak_context_units": 125.893
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 104.786,
+      "disease": "Food poisoning",
+      "sales_only_units": 104.62,
+      "outbreak_context_units": 104.786
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 90.887,
+      "disease": "Food poisoning",
+      "sales_only_units": 90.96,
+      "outbreak_context_units": 90.887
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 171.218,
+      "disease": "Food poisoning",
+      "sales_only_units": 171.253,
+      "outbreak_context_units": 171.218
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Bengaluru",
+      "date": "2026-01-07",
+      "predicted_units": 90.134,
+      "disease": "Food poisoning",
+      "sales_only_units": 89.991,
+      "outbreak_context_units": 90.134
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Hyderabad",
+      "date": "2026-01-07",
+      "predicted_units": 189.029,
+      "disease": "Food poisoning",
+      "sales_only_units": 188.839,
+      "outbreak_context_units": 189.029
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "region": "Mumbai",
+      "date": "2026-01-07",
+      "predicted_units": 192.366,
+      "disease": "Food poisoning",
+      "sales_only_units": 192.337,
+      "outbreak_context_units": 192.366
+    }
+  ],
+  "limitations": [
+    "Synthetic sales have no measured relationship to real outbreaks. Scores test an experimental pipeline, not real-world sales accuracy.",
+    "Generic names are official; assignment to demo SKUs and sales histories is fictional. No clinical medicine recommendation is inferred.",
+    "Reported outbreaks are incomplete surveillance observations, not total city incidence. Missing mentions are not zero cases.",
+    "Assumed available no earlier than max(PDF creation date, reporting week end + 7 days, district report date). Public publication timestamps are unverified; this is not a verified point-in-time production backtest.",
+    "Three selected districts have very sparse event support. No model registry alias or existing forecast table is changed."
+  ]
+}

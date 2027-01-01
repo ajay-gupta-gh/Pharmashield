@@ -52,7 +52,7 @@ def test_local_guide_never_calls_external_ai_even_with_key(snapshot_settings, mo
 def test_project_tour_covers_every_page(client):
     data = client.post("/api/assistant/chat", json={"message": "Explain this project and its pages"}).json()
     assert "Inventory Management" in data["answer"] and "MLOps" in data["answer"]
-    assert len(data["sources"]) == 10
+    assert len(data["sources"]) == 11
 
 
 def test_incomplete_forecast_is_unknown_not_surplus(client):

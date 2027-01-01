@@ -51,7 +51,8 @@ def allowed_code_entry(name: str) -> bool:
     path = PurePosixPath(name)
     if path.is_absolute() or ".." in path.parts or "\\" in name or any(part.startswith(".") for part in path.parts):
         return False
-    return name in {"startup.py", "requirements.txt", "build-info.json"} or (
+    return name in {"startup.py", "requirements.txt", "build-info.json",
+                    "backend/app/data/idsp_outbreaks.json", "backend/app/data/disease_medicines.json", "backend/app/data/disease_model.json"} or (
         name.startswith("backend/app/") and path.suffix == ".py"
     ) or (name.startswith("frontend/dist/") and not name.endswith("/"))
 

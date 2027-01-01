@@ -1,6 +1,7 @@
 import type {
   AssistantCapabilities,
   AssistantReply,
+  DiseaseDemandResponse,
   ArchitectureResponse,
   DataQualityResponse,
   ExpiryResponse,
@@ -58,6 +59,11 @@ async function fetchJson<T>(path: string, params?: QueryParams): Promise<T> {
 }
 
 export const api = {
+  diseaseDemand: (params: { region?: string; disease?: string; medicine?: string }) => {
+    const query = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => { if (value) query.set(key, value); });
+    return fetchJson<DiseaseDemandResponse>(`/api/disease-demand?${query}`);
+  },
   assistantCapabilities: () => fetchJson<AssistantCapabilities>("/api/assistant/capabilities"),
   assistantChat: async (message: string, history: { role: "user" | "assistant"; content: string }[], page: string, signal?: AbortSignal): Promise<AssistantReply> => {
     const response = await fetch(`${API_BASE}/api/assistant/chat`, {

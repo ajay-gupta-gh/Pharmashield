@@ -39,6 +39,11 @@ def main() -> int:
                                                       "includes_snapshot": not args.without_snapshot}))
         for path in sorted((ROOT / "backend" / "app").rglob("*.py")):
             archive.write(path, path.relative_to(ROOT).as_posix())
+        # Only the reviewed, credential-free disease research assets are shipped.
+        for name in ("idsp_outbreaks.json", "disease_medicines.json", "disease_model.json"):
+            path = ROOT / "backend" / "app" / "data" / name
+            if path.is_file():
+                archive.write(path, path.relative_to(ROOT).as_posix())
         for path in sorted(frontend.rglob("*")):
             if path.is_file():
                 if any(part.startswith(".") for part in path.relative_to(frontend).parts) or path.suffix.lower() in {".pem", ".key"}:

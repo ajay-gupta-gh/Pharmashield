@@ -454,3 +454,18 @@ export interface AssistantCapabilities {
   notice: string;
   starters: string[];
 }
+
+export interface DiseaseMetrics { wape: number | null; mae: number | null; rmse: number | null; rows: number }
+export interface DiseaseDemandResponse {
+  status: string; region: string; disease: string; medicine: string | null;
+  regions: string[]; diseases: string[];
+  medicines: { medicine_id: string; generic_name: string; source_url: string; source_page: number; name_origin: string; sku_origin: string; sales_origin: string }[];
+  available_diseases_by_region: Record<string, string[]>;
+  provenance: { outbreak_origin: string; outbreak_year: number; sales_origin: string; medicine_names_origin: string; sku_assignment_origin: string; retrieved_at: string | null; reference_date: string | null; trained_at: string | null; geography: string | null; availability_policy: string | null; sales_source_note: string };
+  summary: { reports_downloaded: number; report_weeks_reviewed: number; expected_weeks: number; official_events_all_regions: number; selected_events: number; selected_reported_cases: number | null; events_known_at_origin: number; synthetic_training_rows: number | null; production_ready: boolean };
+  history: { week: number; week_end: string; reported_event_cases: number | null; reported_events: number; report_reviewed: boolean; coverage: string }[];
+  events: { event_id: string; region: string; district: string; disease: string; reported_cases: number; reported_deaths: number | null; onset_date: string; district_reported_date: string | null; report_week: number; report_year: number; report_week_end: string; assumed_available_at: string; source_url: string; source_page: number }[];
+  forecasts: { medicine_id: string; generic_name: string; region: string; disease: string; date: string; sales_only_units: number; outbreak_context_units: number }[];
+  model_comparison: { metrics_scope: string; selected_region: { region: string; baseline: DiseaseMetrics; augmented: DiseaseMetrics; exposed_evaluation_rows: number } | null; all_regions: { baseline: DiseaseMetrics; augmented: DiseaseMetrics; improvement_pct: number | null; preferred_in_simulation: string; material_improvement: boolean; minimum_material_improvement_pct: number; unique_source_events: number; exposed_evaluation_rows: number; production_ready: boolean } | null; evaluation: { kind: string; origins: string[]; future_report_policy: string } | null; base_features: string[]; outbreak_features: string[]; hyperparameters: Record<string, number> | null; model_family: string; model_sources_match: boolean };
+  sources: { label: string; url: string }[]; warnings: string[];
+}

@@ -101,6 +101,7 @@ npm run test:frontend
 
 ## Documentation
 
+- [Disease-aware Demand research page](docs/disease-aware-demand.md) — official outbreak records, public generic names, isolated synthetic-sales experiments and validation limits.
 - [PharmaShield Assistant](docs/assistant.md) — local data guide, supported questions, evidence, privacy and configuration. No AI API is required in the default local mode.
 - [Start here: Teammate Onboarding and Operating Guide](docs/teammate-guide.md) — every page, data sources, snapshot extraction, thresholds, MLOps, rollback, real-world transition, and CI/CD.
 - [Architecture Documentation](docs/architecture.md)

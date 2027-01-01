@@ -1,0 +1,168 @@
+{
+  "format_version": 1,
+  "catalogue_source": "NLEM 2022",
+  "source_sha256": "17dfa27760a73cee226392109a4e96f2594921431cfd6b7a8acfe8eab5e01533",
+  "note": "Public generic names only. DEMO SKU assignment, sales and any model associations are synthetic; no treatment, dosage or disease-to-medicine recommendation.",
+  "medicines": [
+    {
+      "medicine_id": "DEMO-001",
+      "generic_name": "Paracetamol",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 8,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-002",
+      "generic_name": "Oral rehydration salts",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 63,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-003",
+      "generic_name": "Zinc Sulphate",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 63,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-004",
+      "generic_name": "Amoxicillin",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 20,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-005",
+      "generic_name": "Cetirizine",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 10,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-006",
+      "generic_name": "Salbutamol",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 80,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-007",
+      "generic_name": "Metformin",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 67,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-008",
+      "generic_name": "Amlodipine",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 51,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-010",
+      "generic_name": "Omeprazole",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 61,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-011",
+      "generic_name": "Pantoprazole",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 61,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-012",
+      "generic_name": "Azithromycin",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 22,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-013",
+      "generic_name": "Doxycycline",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 24,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-014",
+      "generic_name": "Isoniazid",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 26,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-015",
+      "generic_name": "Rifampicin",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 25,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-018",
+      "generic_name": "Folic acid",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 46,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    },
+    {
+      "medicine_id": "DEMO-019",
+      "generic_name": "Prednisolone",
+      "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf",
+      "source_page": 11,
+      "name_origin": "official_nlem_2022",
+      "sku_origin": "synthetic_assignment",
+      "sales_origin": "synthetic",
+      "clinical_mapping_verified": false
+    }
+  ]
+}
